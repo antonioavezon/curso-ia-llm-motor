@@ -1,0 +1,13 @@
+# Libros con derechos de autor: no se distribuyen
+/fuentes/
+/modelos/
+/entornos/
+/trabajo/
+/producciones/
+/laboratorio/muestras/
+/logs/
+/datos/
+materiales/*.pdf
+config/plataforma.local.yaml
+__pycache__/
+.pytest_cache/

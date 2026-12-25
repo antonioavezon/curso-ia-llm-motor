@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curso de IA · Producción</title>
+<style>
+:root{--f:#f6f4ef;--p:#fff;--t:#16233b;--s:#5b6678;--a:#b94c1c;--b:#1f6f78;--l:#d5d0c4;--ok:#256b3a;--mal:#a32020}
+@media(prefers-color-scheme:dark){:root{--f:#101a2c;--p:#182439;--t:#eef0f4;--s:#a9b3c3;--a:#f0854f;--b:#5fb6bf;--l:#33415a;--ok:#7ccf93;--mal:#ff9a92}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:15px/1.5 "Open Sans",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 24px;background:var(--p);border-bottom:1px solid var(--l)}
+h1{font:700 18px Montserrat,sans-serif;margin:0}h2{font:700 20px Montserrat,sans-serif;margin:0 0 12px}h3{font:600 15px Montserrat,sans-serif;margin:20px 0 8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:var(--s);padding:8px 12px;border-bottom:3px solid transparent;border-radius:0}nav button[aria-selected=true]{color:var(--t);border-color:var(--a)}
+#rec{margin-left:auto;color:var(--s);font-size:13px;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:24px}section[hidden]{display:none}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:4px;padding:7px 11px}
+button{cursor:pointer}button.p{background:var(--b);border-color:var(--b);color:#fff}@media(prefers-color-scheme:dark){button.p{color:#101a2c}}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}label{display:block;font-size:13px;color:var(--s);margin-bottom:10px}label>*{display:block;width:100%;margin-top:3px;color:var(--t)}
+.dos{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:32px}.dos>*{min-width:0}@media(max-width:850px){.dos{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--l);vertical-align:middle}th{color:var(--s);font-weight:600;font-size:13px}.n{text-align:right;font-variant-numeric:tabular-nums}.d{overflow-x:auto}
+audio{height:34px;width:240px}video{width:100%;max-width:900px;background:#000;display:block}textarea{width:100%;font:13px/1.5 ui-monospace,monospace}
+.ok{color:var(--ok)}.mal{color:var(--mal)}.s{color:var(--s)}#trab{padding:10px 24px;background:var(--p);border-bottom:1px solid var(--l)}pre{white-space:pre-wrap;margin:8px 0 0;max-height:220px;overflow:auto;font-size:13px}
+.linea{position:relative;height:84px;background:var(--p);border:1px solid var(--l);min-width:900px}.linea div{position:absolute;overflow:hidden;white-space:nowrap;font-size:12px;padding:2px 5px}
+.lam{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.lam img{width:100%;display:block;border:1px solid var(--l)}
+</style></head><body>
+<header><h1>Curso de IA · Producción</h1><nav role="tablist"></nav><div id="rec"></div></header>
+<div id="trab" hidden></div><main>
+<section id="voces"><h2>Laboratorio de voces</h2><div class="dos"><form id="fv">
+<label>Motor<select id="motor"></select></label><label>Voz<select id="voz"></select></label>
+<label>Guion de prueba<select id="gp"></select></label><label>Texto<textarea id="texto" rows="6" maxlength="600" required></textarea></label>
+<div id="pars"></div><label>Semilla<input id="semilla" type="number" value="7" min="0"></label><button class="p">Generar audio</button>
+<p class="s" id="lic"></p></form>
+<div><label>Comparar el guion<select id="filtro"></select></label><label style="display:flex;gap:8px;align-items:center"><input id="ciego" type="checkbox" style="width:auto;margin:0">Escucha a ciegas: oculta el motor y mezcla el orden</label>
+<div class="d"><table id="tm"></table></div><h3>Promedio de sus calificaciones</h3><div class="d"><table id="tp"></table></div></div></div></section>
+<section id="capsula" hidden><h2>Cápsula <select id="cap" aria-label="Cápsula"></select> <select id="cvz" aria-label="Voz"></select> <button class="p" id="prod">Producir</button></h2>
+<p class="s">Al producir se regenera solo lo que haya cambiado en el guion.</p><div id="cv"></div>
+<details><summary>Editar guion</summary><p><textarea id="guion" rows="28" spellcheck="false" aria-label="Guion"></textarea></p><button id="guardar">Guardar guion</button> <span id="msg" role="status"></span></details></section>
+<section id="config" hidden><h2>Configuración</h2><h3>Voz del curso</h3><p class="s">La principal se reproduce por defecto. El participante podrá elegir entre las ofrecidas. Cada voz necesita su propio video: prodúzcalo en Cápsula.</p><div class="d"><table id="cvoz"></table></div><p id="cmsg" role="status"></p>
+<h3>Documentos de referencia</h3><div class="d"><table id="cfue"></table></div><h3>Dónde trata cada documento los temas de los módulos</h3><div id="cmapa"></div></section>
+<section id="equipo" hidden><h2>Equipo y motores</h2><div id="eq"></div><h3>Documentos</h3><p id="docs"></p><pre id="doc" style="max-height:none"></pre></section></main>
+<script>
+const $=i=>document.getElementById(i),E=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h.filter(x=>x!=null));return e}
+const api=async(u,b)=>{const r=await fetch('/api/'+u,b?{method:'POST',headers:{'content-type':'application/json','x-llm':'1'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw Error(typeof j.detail=='string'?j.detail:'Datos inválidos');return j}
+const fila=(c,...x)=>E('tr',{},...x.map(v=>v instanceof HTMLTableCellElement?v:E(c,{className:typeof v=='number'?'n':''},v instanceof Node?v:String(v))))
+const f=(x,d=1)=>Number(x).toLocaleString('es-CL',{maximumFractionDigits:d,minimumFractionDigits:d})
+let M,muestras=[],orden={},ultimo='libre'
+const fallo=e=>{$('trab').hidden=false;$('trab').replaceChildren(E('strong',{className:'mal'},e.message))}
+for(const[k,t]of[['voces','Voces'],['capsula','Cápsula'],['config','Configuración'],['equipo','Equipo']]){const b=E('button',{onclick(){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=k);document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x==b));if(k=='capsula')verCapsula().catch(fallo);if(k=='config')verConfig().catch(fallo)}},t);b.setAttribute('role','tab');b.setAttribute('aria-selected',k=='voces');document.querySelector('nav').append(b)}
+function ponMotor(){const m=M.motores[$('motor').value];$('voz').replaceChildren(...Object.keys(m.voces).map(v=>E('option',{},v)));$('lic').textContent='Licencia: '+m.licencia
+$('pars').replaceChildren(...Object.entries(m.parametros).map(([k,[a,b,d]])=>{const o=E('output',{style:'display:inline;width:auto'},f(d,2));return E('label',{},k+' ',o,E('input',{type:'range',min:a,max:b,step:.05,value:d,name:k,oninput(){o.textContent=f(this.value,2)}}))}))}
+function tabla(){const c=$('ciego').checked;let v=muestras.filter(m=>m.guion==$('filtro').value);if(c)v=[...v].sort((a,b)=>(orden[a.id]??=Math.random())-(orden[b.id]??=Math.random()))
+$('tm').replaceChildren(fila('th',c?'Muestra':'Motor y voz','Escuchar',...M.criterios.map(x=>x[0].toUpperCase()+x.slice(1)),...(c?[]:['Generación','VRAM','Avisos'])),...v.map((m,i)=>{
+const nota=k=>E('select',{'aria-label':k+' de la muestra '+(i+1),async onchange(){const n={...(m.nota||{})};delete n.comentario;delete n.fecha;n[k]=+this.value;try{await api('calificar',{id:m.id,valores:n});m.nota=n;promedios()}catch(e){fallo(e)}}},E('option',{value:'',disabled:true,selected:!m.nota?.[k]},'–'),...[1,2,3,4,5].map(x=>E('option',{value:x,selected:m.nota?.[k]==x},String(x))))
+return fila('td',c?'Muestra '+(i+1):m.motor+' · '+m.voz+(Object.keys(m.parametros).length?' '+JSON.stringify(m.parametros):''),E('audio',{controls:true,preload:'none',src:'/muestras/'+m.id+'.wav'}),...M.criterios.map(nota),...(c?[]:[f(m.segundos)+' s / '+f(m.duracion)+' s',m.vram_mb+' MB',m.avisos.join('; ')||'–']))}));promedios()}
+function promedios(){const g={};for(const m of muestras)if(m.nota)(g[m.motor+' · '+m.voz]??=[]).push(m.nota);const p=(l,k)=>{const x=l.map(n=>n[k]).filter(Boolean);return x.length?f(x.reduce((a,b)=>a+b)/x.length):'–'}
+$('tp').replaceChildren(...(Object.keys(g).length&&!$('ciego').checked?[fila('th','Voz','Calificadas',...M.criterios),...Object.entries(g).map(([v,l])=>fila('td',v,l.length,...M.criterios.map(k=>p(l,k))))]:[fila('td',$('ciego').checked?'Oculto durante la escucha a ciegas.':'Todavía no hay calificaciones.')]))}
+async function verCapsula(soloVista){const id=$('cap').value;if(!id)return;const c=await api('capsulas/'+id+($('cvz').value?'?voz='+$('cvz').value:'')),L=c.linea_de_tiempo,b='/producciones/'+id+'/'+c.voz+'/',ver=Object.fromEntries(c.archivos.map(a=>[a.ruta,a.version])),u=r=>b+r+'?v='+ver[r];if(!soloVista)$('guion').value=c.guion
+$('cvz').replaceChildren(...Object.entries(c.voces).map(([k,x])=>E('option',{value:k,selected:k==c.voz},x.nombre+(x.vigente==null?': sin video':!x.vigente?': desactualizado':x.aprobada?': listo':': con fallos'))))
+if(!L||!ver['video.mp4']){$('cv').replaceChildren(E('p',{},'Aún no hay video. Pulse «Producir» para generarlo.'));return}
+const v=E('video',{controls:true,src:u('video.mp4'),poster:u('miniatura.jpg')},E('track',{kind:'subtitles',srclang:'es',label:'Español',src:u('subtitulos.vtt'),default:true})),pc=x=>x/L.duracion*100+'%',ir=t=>{v.currentTime=t+.01;v.play()},ln=E('div',{className:'linea'})
+for(const e of L.escenas){ln.append(E('div',{title:e.id,style:`left:${pc(e.inicio)};width:${pc(e.fin-e.inicio)};top:0;height:28px;border-left:2px solid var(--a);cursor:pointer`,onclick:()=>ir(e.inicio)},e.id));for(const s of e.segmentos)ln.append(E('div',{title:s.texto,style:`left:${pc(s.inicio)};width:${pc(s.fin-s.inicio)};top:30px;height:28px;background:var(--b);color:var(--p);cursor:pointer`,onclick:()=>ir(s.inicio)},s.id));for(const x of e.eventos)ln.append(E('div',{title:'Aparece: '+x.elementos.join(', '),style:`left:${pc(x.tiempo)};top:62px;width:3px;height:18px;padding:0;background:var(--a)`}))}
+const V=c.validacion,I=c.informe_rendimiento
+$('cv').replaceChildren(v,E('h3',{},'Línea de tiempo'),E('div',{className:'d'},ln),E('p',{className:'s'},'Arriba, escenas; al centro, narración; abajo, apariciones. Pulse para reproducir desde ahí.'),
+E('h3',{},'Escenas'),E('div',{className:'lam'},...L.escenas.map(e=>{const r=`diapositivas/${String(e.orden).padStart(2,'0')}_${e.id}.png`;return E('div',{},E('img',{src:u(r),alt:'Diapositiva '+e.id,loading:'lazy'}),`${e.id}, ${f(e.fin-e.inicio)} s`)})),
+E('h3',{},'Validación técnica: ',V?E('span',{className:V.aprobada?'ok':'mal'},V.aprobada?'aprobada':'con fallos'):'pendiente'),V&&E('div',{className:'d'},E('table',{},...Object.entries(V.pruebas).map(([k,x])=>fila('td',k.replaceAll('_',' '),E('td',{className:x.aprobada?'ok':'mal'},x.aprobada?'Aprobada':'Falla'),x.medido)))),V&&E('p',{className:'s'},V.alcance),
+I&&E('h3',{},`Rendimiento: ${f(I.segundos_totales)} s para ${f(I.duracion_video)} s de video`),I&&E('div',{className:'d'},E('table',{},fila('th','Etapa','Segundos','CPU máx.','RAM usada','GPU máx.','VRAM'),...Object.entries(I.etapas).map(([k,x])=>fila('td',k.replace('_',' '),f(x.segundos),f(x.cpu_c,0)+' °C',x.ram_usada_mb+' MB',(x.gpu_c??'–')+' °C',(x.vram_mb??'–')+' MB')))),
+E('h3',{},'Archivos'),E('ul',{},...c.archivos.map(a=>E('li',{},E('a',{href:u(a.ruta),target:'_blank',style:'color:var(--b)'},a.ruta),` ${a.kb} KB`))))}
+async function verConfig(){const c=await api('configuracion')
+const guarda=async()=>{try{const r=await api('configuracion/voz',{voz:document.querySelector('[name=vc]:checked').value,ofrecidas:[...document.querySelectorAll('[name=vo]:checked')].map(x=>x.value)});document.querySelectorAll('[name=vo]').forEach(x=>{x.checked=r.ofrecidas.includes(x.value);x.disabled=x.value==r.seleccionada});$('cmsg').className='ok';$('cmsg').textContent='Guardado'}catch(e){$('cmsg').className='mal';$('cmsg').textContent=e.message}}
+$('cvoz').replaceChildren(fila('th','Principal','La puede elegir el participante','Voz','Descripción','Escuchar'),...Object.entries(c.voces).map(([k,v])=>fila('td',E('input',{type:'radio',name:'vc',value:k,checked:k==c.seleccionada,'aria-label':'Voz principal: '+v.nombre,onchange:guarda}),E('input',{type:'checkbox',name:'vo',value:k,checked:c.ofrecidas.includes(k),disabled:k==c.seleccionada,'aria-label':'Ofrecer '+v.nombre+' al participante',onchange:guarda}),v.nombre,v.descripcion,v.muestra?E('audio',{controls:true,preload:'none',src:'/muestras/'+v.muestra+'.wav'}):'Sin muestra')))
+$('cfue').replaceChildren(fila('th','Documento','Páginas','Texto oficial','Papel en el curso'),...Object.values(c.fuentes).map(f=>fila('td',f.cita,f.paginas,f.texto_oficial?'Sí':E('span',{className:'mal'},'No: traducción automática'),f.papel)))
+$('cmapa').replaceChildren(...Object.values(c.mapa).flatMap((m,i)=>[E('h3',{},`${i+1}. ${m.titulo}`),m.aviso&&E('p',{className:'s'},m.aviso),E('div',{className:'d'},E('table',{},fila('th','Documento','Sección','Título','Página del PDF'),...m.secciones.map(s=>fila('td',c.fuentes[s.documento].cita,s.seccion,s.titulo,s.pagina))))].filter(Boolean)))}
+async function tick(){try{const{recursos:r,trabajo:t}=await api('estado'),g=r.gpu;$('rec').textContent=`CPU ${f(r.cpu,0)} % ${f(r.cpu_temperatura||0,0)} °C · RAM libre ${f(r.ram_disponible_mb/1024)} GB · `+(g?`GPU ${g.uso} % ${g.temperatura} °C · VRAM ${f(g.vram_usada_mb/1024)}/${f(g.vram_total_mb/1024)} GB`:'GPU no disponible')
+if(t.estado!='libre'){$('trab').hidden=false;const a=$('trab').querySelector('details')?.open;$('trab').replaceChildren(E('strong',{className:t.estado=='error'?'mal':''},`${t.nombre}: ${t.estado}`),' ',t.estado=='error'?t.error:(t.registro.at(-1)||''),E('details',{open:!!a},E('summary',{},'Registro'),E('pre',{},t.registro.join('\n'))))}
+const o=t.estado=='en curso';$('prod').disabled=o;$('fv').querySelector('button').disabled=o
+if(ultimo=='en curso'&&!o){muestras=await api('muestras');const n=muestras.find(m=>m.id==t.resultado?.muestra);if(n)$('filtro').value=n.guion;tabla();if(!$('capsula').hidden)await verCapsula(true)}ultimo=t.estado}catch(e){$('rec').textContent='Sin conexión con el servidor'}setTimeout(tick,1500)}
+(async()=>{M=await api('motores');muestras=await api('muestras');$('motor').replaceChildren(...Object.entries(M.motores).map(([k,m])=>E('option',{value:k,disabled:!m.disponible},m.nombre)));$('motor').onchange=ponMotor;ponMotor()
+$('gp').replaceChildren(E('option',{value:''},'Texto libre'),...Object.keys(M.guiones).map(g=>E('option',{},g)));$('gp').onchange=()=>{if($('gp').value)$('texto').value=M.guiones[$('gp').value]}
+$('filtro').replaceChildren(...[...Object.keys(M.guiones),'libre'].map(g=>E('option',{},g)));$('filtro').onchange=$('ciego').onchange=tabla;tabla()
+$('fv').onsubmit=async e=>{e.preventDefault();const p={};$('pars').querySelectorAll('input').forEach(i=>p[i.name]=+i.value);try{await api('muestras',{motor:$('motor').value,voz:$('voz').value,texto:$('texto').value,parametros:p,semilla:+$('semilla').value})}catch(e){fallo(e)}}
+$('cap').replaceChildren(...(await api('capsulas')).map(c=>E('option',{},c)));$('cap').onchange=()=>verCapsula().catch(fallo);$('cvz').onchange=()=>verCapsula(true).catch(fallo);$('prod').onclick=()=>api('capsulas/'+$('cap').value+'/producir',{voz:$('cvz').value}).catch(fallo)
+$('guardar').onclick=async()=>{try{await api('capsulas/'+$('cap').value+'/guardar',{guion:$('guion').value});$('msg').className='ok';$('msg').textContent='Guardado'}catch(e){$('msg').className='mal';$('msg').textContent=e.message}}
+$('eq').append(E('div',{className:'d'},E('table',{},fila('th','Motor','Disponible','Voces','Licencia','Uso comercial'),...Object.values(M.motores).map(m=>fila('td',m.nombre,m.disponible?'Sí':'No',Object.keys(m.voces).join(', '),m.licencia,m.comercial)))))
+$('docs').append(...(await api('documentos')).map(d=>E('button',{style:'margin:0 6px 6px 0',async onclick(){$('doc').textContent=await(await fetch('/api/documentos/'+d)).text()}},d.replace('FASE_0','F').replaceAll('_',' ').replace('.md',''))));tick()})().catch(fallo)
+</script></body></html>

@@ -1,0 +1,40 @@
+# Solo cambia lo que oye el motor de voz; nunca el texto visible ni los subtítulos.
+# Punto de partida: debe corregirse escuchando muestras de la voz elegida.
+# Grafías que el transcriptor usa para algo que suena igual. No agregar palabras que suenen distinto.
+suena_igual: {rack: rag, rac: rag, rak: rag, racks: rag, autoregresivo: autorregresivo, autoregresivos: autorregresivos, autoregresiva: autorregresiva, adcar: adkar, veintiun: veintiuno, kotter: kotter, cotter: kotter, hyatt: hiatt}
+comun:
+  LLM: ele ele eme
+  LLMs: ele ele emes
+  API: a pe i
+  APIs: a pe is
+  GPU: ge pe u
+  GPUs: ge pe us
+  CPU: ce pe u
+  RLHF: erre ele hache efe
+  SQL: ese cu ele
+  JSON: yeison
+  RAG: rag
+  LoRA: lora
+  DPO: de pe o
+  GPT: ge pe te
+  GPT-4: ge pe te cuatro
+  PDF: pe de efe
+  TF IDF: te efe i de efe
+  BM25: be eme veinticinco
+  MRR: eme erre erre
+  NDCG: ene de ce ge
+  MAP: eme a pe
+  KV: ka ve
+motores:
+  # Voces que leen con reglas del español: conviene escribir el inglés como suena.
+  piper: &espanol
+    kick-off meeting: kíkof mítin
+    kick-off: kíkof
+    stakeholders: stéikjolders
+    stakeholder: stéikjolder
+    sponsor: espónsor
+    feedback: fídbak
+  kokoro: *espanol
+  # Los modelos multilingües leen el inglés directamente.
+  chatterbox: {}
+  qwen: {}

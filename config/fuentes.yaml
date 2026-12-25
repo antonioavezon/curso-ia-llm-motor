@@ -1,0 +1,20 @@
+# Libros de fuentes/. No traen página impresa: se cita la página del PDF (desfase 0). La huella impide citar otra edición.
+fuentes:
+  aie:
+    cita: "AI Engineering: Building Applications with Foundation Models. O'Reilly Media, 1.ª edición (diciembre de 2024)"
+    corta: AI Engineering
+    archivo: AI_Engineering_Chip_Huyen.pdf
+    sha256: 90b2bbabfc24c49b6fea2fd425cb60199ebad8c8f457a6342154d7635810f0c6
+    paginas: 1108
+    texto_oficial: true
+    desfase: 0
+    papel: Columna vertebral del curso. Criterios de ingeniería, evaluación y arquitectura
+  blp:
+    cita: "Building LLMs for Production. Towards AI, 1.ª edición (2024), actualizada en octubre de 2024"
+    corta: Building LLMs for Production
+    archivo: Building_LLMs_for_Production.pdf
+    sha256: 952951ac83884524d30f63f70d415d8883fc54f4b4dd74727e4ea139a6e209f6
+    paginas: 531
+    texto_oficial: true
+    desfase: 0
+    papel: Complemento práctico. Implementación, RAG, agentes, ajuste fino y despliegue

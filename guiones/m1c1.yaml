@@ -1,0 +1,1492 @@
+# Generado desde autoria/. Lumbre, Faro y sus personas y cifras son FICTICIOS.
+esquema: '1.0'
+id: m1c1
+modulo: m1
+version: 1.0.0
+titulo: Del modelo de lenguaje a la aplicación
+voz: curso
+escenas:
+- id: e01
+  plantilla: portada
+  naturaleza: caso_ficticio
+  estilo: introduccion
+  capitulo: Inicio
+  contenido:
+    titulo: Del modelo de lenguaje a la aplicación
+    subtitulo: Módulo 1. Fundamentos de los modelos
+  segmentos:
+  - id: e01-1
+    texto: Un viernes por la tarde, Valeria conectó un modelo de lenguaje al centro de ayuda de su empresa. El lunes tenía una demostración que dejó a todos con la boca abierta.
+    pausa_despues: 0.8
+  - id: e01-2
+    texto: Cuatro meses después, el producto todavía no salía a producción. Y nadie entendía por qué.
+    pausa_despues: 1.0
+  - id: e01-3
+    texto: En los próximos treinta minutos vamos a recorrer ese camino. Desde qué es, exactamente, un modelo de lenguaje, hasta cómo se planifica una aplicación que sobreviva a su primera demostración.
+- id: e02
+  plantilla: lista
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Lo que verá en esta cápsula
+    pasos:
+    - nombre: El modelo
+      detalle: Qué predice y por qué escala
+    - nombre: El cambio
+      detalle: De tareas específicas a modelos generales
+    - nombre: La decisión
+      detalle: Cuándo conviene construir con IA
+    - nombre: El plan
+      detalle: Metas, hitos y mantenimiento
+    - nombre: La pila
+      detalle: Las tres capas del oficio
+  segmentos:
+  - id: e02-1
+    texto: Este es el mapa. Son cinco paradas, y cada una responde una pregunta de ingeniería.
+  - id: e02-2
+    muestra:
+    - paso1
+    texto: 'Primero, el modelo: qué está calculando realmente cuando responde.'
+  - id: e02-3
+    muestra:
+    - paso2
+    texto: 'Segundo, el cambio que hizo posible todo esto: pasar de modelos para una tarea a modelos de uso general.'
+  - id: e02-4
+    muestra:
+    - paso3
+    texto: 'Tercero, la decisión más ignorada del oficio: si conviene construir la aplicación o no.'
+  - id: e02-5
+    muestra:
+    - paso4
+    texto: Cuarto, el plan, con metas que se puedan medir y un mantenimiento que nadie presupuesta.
+  - id: e02-6
+    muestra:
+    - paso5
+    texto: Y quinto, la pila tecnológica, para saber en qué capa va a trabajar usted.
+- id: e03
+  plantilla: contraste
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  capitulo: Qué hace un modelo de lenguaje
+  contenido:
+    titulo: Lumbre y su asistente
+    izquierda:
+      nombre: El equipo
+      texto: Seis personas, sin experiencia en IA
+    derecha:
+      nombre: El encargo
+      texto: Un asistente llamado Faro
+  segmentos:
+  - id: e03-1
+    texto: Nuestra historia ocurre en Lumbre, una empresa ficticia que vende software de facturación a comercios pequeños.
+  - id: e03-2
+    muestra:
+    - izquierda
+    texto: Valeria dirige un equipo de seis personas. Saben de servicios web, de bases de datos y de colas, pero nunca habían trabajado con modelos de lenguaje.
+  - id: e03-3
+    muestra:
+    - derecha
+    texto: El encargo es construir Faro, un asistente que responda las consultas de los clientes. A lo largo del curso veremos cómo aprenden, y también cómo se equivocan.
+- id: e04
+  plantilla: codigo
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Predecir lo que sigue
+    bloques:
+    - contexto = "Mi color favorito es el"
+    - "\n# El modelo asigna una probabilidad\n# a cada token de su vocabulario\nprobabilidades = {\n    \"azul\": 0.31,\n    \"verde\": 0.22,\n    \"rojo\": 0.18,\n    \"martes\": 0.0001,\n}"
+  segmentos:
+  - id: e04-1
+    texto: Partamos por lo esencial. Un modelo de lenguaje codifica información estadística sobre uno o más idiomas. Dicho de otro modo, sabe qué tan probable es que algo aparezca en un contexto.
+  - id: e04-2
+    muestra:
+    - bloque1
+    texto: Si le entregamos el comienzo de una frase sobre un color favorito, el modelo no busca una respuesta en una base de datos.
+  - id: e04-3
+    muestra:
+    - bloque2
+    texto: Lo que hace es repartir probabilidades entre todas las continuaciones posibles. Azul recibe bastante. Verde, un poco menos. Martes, casi nada.
+  - id: e04-4
+    texto: 'Estas cifras son inventadas para el ejemplo, pero la forma del resultado es real: una distribución de probabilidad sobre un vocabulario completo.'
+  - id: e04-5
+    texto: Guarde esta imagen, porque explica casi todo lo que viene. La creatividad, los errores y la inconsistencia nacen del mismo lugar.
+- id: e05
+  plantilla: flujo
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: La unidad de trabajo es el token
+    secuencia: true
+    pasos:
+    - nombre: Texto
+      detalle: Lo que escribe la persona
+    - nombre: Tokens
+      detalle: 'Trozos: palabras o partes de palabra'
+    - nombre: Números
+      detalle: Posiciones en el vocabulario
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '40'
+    pagina_fisica: 40
+    concepto: tokenization
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '40'
+    pagina_fisica: 40
+    concepto: vocabulary size
+  segmentos:
+  - id: e05-1
+    texto: Ahora bien, el modelo no trabaja con palabras. Trabaja con tokens.
+  - id: e05-2
+    muestra:
+    - paso1
+    texto: Recibe un texto, y antes de cualquier cálculo lo divide.
+  - id: e05-3
+    muestra:
+    - paso2
+    texto: Cada trozo resultante es un token. Puede ser una palabra completa, una parte de una palabra o un solo carácter. Eso depende del modelo.
+  - id: e05-4
+    muestra:
+    - paso3
+    texto: 'Después, cada token se convierte en un número, que es su posición dentro del vocabulario. El conjunto de todos los tokens que el modelo conoce es justamente eso: su vocabulario.'
+  - id: e05-5
+    texto: Como referencia, en GPT-4 un token equivale, en promedio, a tres cuartos de una palabra en inglés. Cien tokens son unas setenta y cinco palabras.
+- id: e06
+  plantilla: tabla
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: ¿Por qué no usar palabras o letras?
+    columnas:
+    - Unidad
+    - Ventaja
+    - Problema
+    filas:
+    - - Carácter
+      - Vocabulario mínimo
+      - Cada pieza dice muy poco
+    - - Palabra
+      - Mucho significado
+      - Vocabulario enorme y palabras desconocidas
+    - - Token
+      - Equilibrio entre ambos
+      - El conteo varía según el modelo y el idioma
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '41'
+    pagina_fisica: 41
+    concepto: meaningful components
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '41'
+    pagina_fisica: 41
+    concepto: unknown words
+  segmentos:
+  - id: e06-1
+    texto: Es razonable preguntarse por qué complicarse con tokens, si ya existen las letras y las palabras.
+  - id: e06-2
+    muestra:
+    - fila1
+    texto: Con caracteres, el vocabulario es pequeño, pero cada pieza aporta poco significado.
+  - id: e06-3
+    muestra:
+    - fila2
+    texto: Con palabras ocurre lo contrario. Cada pieza significa mucho, pero hay demasiadas, y siempre aparece una que el modelo no conoce.
+  - id: e06-4
+    muestra:
+    - fila3
+    texto: El token es el punto medio. Permite dividir una palabra nueva en partes conocidas, y así deducir su estructura.
+  - id: e06-5
+    texto: 'Para usted esto tiene una consecuencia muy concreta: los proveedores cobran por token, y los límites de contexto se miden en tokens. El mismo mensaje puede costar distinto según el idioma.'
+- id: e07
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Dos familias de modelos
+    izquierda:
+      nombre: Enmascarado
+      texto: Completa un espacio usando lo que hay a ambos lados
+    derecha:
+      nombre: Autorregresivo
+      texto: Predice el siguiente token usando solo lo anterior
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '41'
+    pagina_fisica: 41
+    concepto: Masked language model
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '42'
+    pagina_fisica: 42
+    concepto: Autoregressive language model
+  segmentos:
+  - id: e07-1
+    texto: Existen dos grandes tipos de modelo de lenguaje, y se distinguen por la información que pueden mirar.
+  - id: e07-2
+    muestra:
+    - izquierda
+    texto: El modelo enmascarado rellena espacios en blanco. Ve lo que está antes y lo que está después. Se usa sobre todo en tareas que no generan texto, como clasificar o analizar sentimientos.
+  - id: e07-3
+    muestra:
+    - derecha
+    texto: El modelo autorregresivo solo mira hacia atrás. Predice el siguiente token, lo agrega al texto, y vuelve a predecir. Así, paso a paso, produce párrafos completos.
+  - id: e07-4
+    texto: Cuando en este curso digamos modelo de lenguaje, sin más detalles, hablaremos del segundo tipo. Es el que está detrás de los asistentes que usted conoce.
+- id: e08
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Una máquina de completar
+    izquierda:
+      nombre: Completar
+      texto: Continuar un texto de manera probable
+    derecha:
+      nombre: Conversar
+      texto: Entender una pregunta y responderla
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '43'
+    pagina_fisica: 43
+    concepto: completion machine
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '44'
+    pagina_fisica: 44
+    concepto: not guaranteed to be correct
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '45'
+    pagina_fisica: 45
+    concepto: completion isn’t the same
+  segmentos:
+  - id: e08-1
+    texto: Un modelo autorregresivo es, en el fondo, una máquina de completar texto. Suena modesto, pero es una idea muy poderosa.
+  - id: e08-2
+    muestra:
+    - izquierda
+    texto: Traducir, resumir, programar o clasificar un correo pueden plantearse como tareas de completar. Basta con escribir un comienzo cuya continuación natural sea la respuesta.
+  - id: e08-3
+    muestra:
+    - derecha
+    texto: Pero completar no es lo mismo que conversar. Si usted le hace una pregunta a un modelo sin más preparación, podría continuar con otra pregunta, porque en internet las preguntas suelen aparecer juntas.
+  - id: e08-4
+    texto: Para que responda como un asistente hace falta un entrenamiento adicional, que veremos en la próxima cápsula.
+  - id: e08-5
+    texto: 'Y una advertencia que conviene repetir desde el primer día: una continuación es una predicción basada en probabilidades. Nadie garantiza que sea correcta.'
+- id: e09
+  plantilla: pregunta
+  naturaleza: interpretacion_pedagogica
+  estilo: reflexion
+  capitulo: Por qué escalaron
+  contenido:
+    pregunta: ¿Por qué los modelos de lenguaje crecieron tanto, y otros no?
+    apoyo: La respuesta está en los datos.
+  segmentos:
+  - id: e09-1
+    texto: Aquí hay un misterio interesante. Existen modelos para detectar objetos, para recomendar películas y para pronosticar el clima. ¿Por qué fueron los de lenguaje los que crecieron hasta cambiar la industria?
+    pausa_despues: 2.5
+- id: e10
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: El cuello de botella eran las etiquetas
+    izquierda:
+      nombre: Supervisión
+      texto: Personas etiquetan cada ejemplo
+    derecha:
+      nombre: Autosupervisión
+      texto: El propio texto contiene la respuesta
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '45'
+    pagina_fisica: 45
+    concepto: self-
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '47'
+    pagina_fisica: 47
+    concepto: infer labels from the input
+  segmentos:
+  - id: e10-1
+    texto: La respuesta está en cómo aprenden.
+  - id: e10-2
+    muestra:
+    - izquierda
+    texto: En el aprendizaje supervisado, alguien debe etiquetar cada ejemplo. Esta transacción es fraude, esta no. Es un proceso lento y caro, y se vuelve carísimo cuando la etiqueta requiere a un especialista.
+  - id: e10-3
+    muestra:
+    - derecha
+    texto: Los modelos de lenguaje evitan ese problema con la autosupervisión. La etiqueta ya viene dentro del dato, porque el token siguiente es la respuesta correcta.
+  - id: e10-4
+    texto: Cada libro, cada artículo y cada conversación se transforma en material de entrenamiento, sin que nadie tenga que marcar nada.
+- id: e11
+  plantilla: codigo
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Una frase, muchos ejemplos
+    bloques:
+    - frase = ["El", "pedido", "llegó", "tarde"]
+    - "\nejemplos = []\nfor i in range(1, len(frase)):\n    entrada = frase[:i]\n    objetivo = frase[i]\n    ejemplos.append((entrada, objetivo))"
+    - '
+
+      # (["El"], "pedido")
+
+      # (["El", "pedido"], "llegó")
+
+      # (["El", "pedido", "llegó"], "tarde")'
+    nota: 'El token siguiente es la etiqueta: por eso no hace falta marcar los datos a mano.'
+  segmentos:
+  - id: e11-1
+    texto: Veámoslo en código, con una frase de cuatro palabras. Para simplificar, trataremos cada palabra como si fuera un token.
+  - id: e11-2
+    muestra:
+    - bloque1
+    texto: Empezamos con la secuencia completa.
+  - id: e11-3
+    muestra:
+    - bloque2
+    texto: Luego la recorremos. En cada paso, lo que va hasta ese punto es la entrada, y lo que sigue es el objetivo.
+  - id: e11-4
+    muestra:
+    - bloque3
+    texto: De una sola frase obtenemos tres ejemplos de entrenamiento, y sin intervención humana.
+  - id: e11-5
+    texto: Multiplique esa idea por buena parte del texto disponible en la web, y entenderá de dónde salió la escala. En la práctica también se agregan marcas de inicio y de término, para que el modelo aprenda cuándo detenerse.
+    muestra:
+    - nota
+- id: e12
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: ¿Qué significa «grande»?
+    pasos:
+    - nombre: Parámetros
+      detalle: Variables que el modelo ajusta al entrenar
+    - nombre: Más parámetros
+      detalle: Más capacidad de aprender
+    - nombre: Más datos
+      detalle: Necesarios para aprovechar esa capacidad
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '49'
+    pagina_fisica: 49
+    concepto: parameters
+  segmentos:
+  - id: e12-1
+    texto: De ahí viene la palabra grande, en modelo grande de lenguaje. Suele medirse por la cantidad de parámetros.
+  - id: e12-2
+    muestra:
+    - paso1
+    texto: Un parámetro es una variable interna que se actualiza durante el entrenamiento. Piense en millones o miles de millones de perillas que se van ajustando.
+  - id: e12-3
+    muestra:
+    - paso2
+    texto: En general, mientras más parámetros tiene un modelo, mayor es su capacidad de aprender comportamientos.
+  - id: e12-4
+    muestra:
+    - paso3
+    texto: Pero esa capacidad necesita alimento. Un modelo grande entrenado con pocos datos desperdicia cómputo, y uno pequeño podría rendir igual o mejor.
+  - id: e12-5
+    texto: Además, grande es una palabra que envejece rápido. Lo que impresionaba hace pocos años, hoy se considera pequeño.
+- id: e13
+  plantilla: flujo
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  capitulo: Modelos fundacionales
+  contenido:
+    titulo: Más allá del texto
+    pasos:
+    - nombre: Modelo de lenguaje
+      detalle: Texto que predice texto
+    - nombre: Modelo multimodal
+      detalle: Combina texto, imagen, audio o video
+    - nombre: Modelo fundacional
+      detalle: Base general para construir encima
+  referencias:
+  - documento: aie
+    seccion: From Large Language Models to Foundation Models
+    pagina_impresa: '51'
+    pagina_fisica: 51
+    concepto: multimodal model
+  - documento: aie
+    seccion: From Large Language Models to Foundation Models
+    pagina_impresa: '53'
+    pagina_fisica: 53
+    concepto: foundation models
+  segmentos:
+  - id: e13-1
+    texto: Hasta aquí hablamos de texto. Pero las aplicaciones reales también reciben fotografías, audios y documentos escaneados.
+  - id: e13-2
+    muestra:
+    - paso1
+    texto: El modelo de lenguaje trabaja con texto y genera texto.
+  - id: e13-3
+    muestra:
+    - paso2
+    texto: El modelo multimodal acepta más de un tipo de dato. Puede predecir el siguiente token considerando, por ejemplo, una imagen junto a una instrucción escrita.
+  - id: e13-4
+    muestra:
+    - paso3
+    texto: Para englobar a ambos se usa el término modelo fundacional. Fundacional, porque es importante, y porque sirve de cimiento para construir otras cosas.
+- id: e14
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: De una tarea a muchas
+    izquierda:
+      nombre: Antes
+      texto: Un modelo de sentimiento no sabía traducir
+    derecha:
+      nombre: Ahora
+      texto: El mismo modelo hace ambas cosas
+  referencias:
+  - documento: aie
+    seccion: From Large Language Models to Foundation Models
+    pagina_impresa: '53'
+    pagina_fisica: 53
+    concepto: general-purpose models
+  segmentos:
+  - id: e14-1
+    texto: Este cambio es más profundo de lo que parece.
+  - id: e14-2
+    muestra:
+    - izquierda
+    texto: Antes, los modelos se desarrollaban para una tarea específica. Uno entrenado para detectar sentimientos no podía traducir, y viceversa.
+  - id: e14-3
+    muestra:
+    - derecha
+    texto: Un modelo fundacional puede hacer ambas tareas razonablemente bien, sin entrenamiento adicional. Después, usted decide cuánto adaptarlo a su caso.
+  - id: e14-4
+    texto: Para un equipo de desarrollo, esto invierte el orden del trabajo. Ya no se parte recolectando datos para entrenar. Se parte probando un modelo que ya existe.
+- id: e15
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Tres formas de adaptar un modelo
+    pasos:
+    - nombre: Prompt engineering
+      detalle: Instrucciones y ejemplos detallados
+    - nombre: RAG
+      detalle: Conectar el modelo a una fuente de datos
+    - nombre: Fine-tuning
+      detalle: Seguir entrenando con datos propios
+  referencias:
+  - documento: aie
+    seccion: From Large Language Models to Foundation Models
+    pagina_impresa: '55'
+    pagina_fisica: 55
+    concepto: prompt engineering
+  - documento: aie
+    seccion: From Large Language Models to Foundation Models
+    pagina_impresa: '56'
+    pagina_fisica: 56
+    concepto: connect the model to a database
+  segmentos:
+  - id: e15-1
+    texto: ¿Y cómo se adapta un modelo general a un problema particular? Hay tres técnicas que usted va a dominar en este curso.
+  - id: e15-2
+    muestra:
+    - paso1
+    texto: 'La primera es el prompt engineering: escribir instrucciones claras, con ejemplos del resultado que se espera.'
+  - id: e15-3
+    muestra:
+    - paso2
+    texto: La segunda es RAG, o generación aumentada por recuperación. Consiste en entregarle al modelo información de una base de datos, junto con la pregunta.
+  - id: e15-4
+    muestra:
+    - paso3
+    texto: La tercera es el fine-tuning, o ajuste fino. Aquí sí se modifica el modelo, porque se continúa su entrenamiento con un conjunto de datos propio.
+  - id: e15-5
+    texto: 'Ninguna es mejor en abstracto. Se combinan, y la gracia está en saber cuál probar primero. Una pista: casi siempre, la más barata.'
+- id: e16
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Dos grupos, una diferencia clave
+    izquierda:
+      nombre: Sin tocar los pesos
+      texto: Prompts y contexto
+    derecha:
+      nombre: Cambiando los pesos
+      texto: Ajuste fino
+  referencias:
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '109'
+    pagina_fisica: 109
+    concepto: without updating the model weights
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '110'
+    pagina_fisica: 110
+    concepto: without changing model weights
+  segmentos:
+  - id: e16-1
+    texto: 'Conviene agrupar esas técnicas según una pregunta muy simple: ¿se modifican los pesos del modelo?'
+  - id: e16-2
+    muestra:
+    - izquierda
+    texto: Las técnicas basadas en prompts no los tocan. Son más fáciles de empezar, requieren menos datos, y permiten probar varios modelos en una tarde.
+  - id: e16-3
+    muestra:
+    - derecha
+    texto: El ajuste fino sí los cambia. Es más complejo y necesita más datos, pero puede mejorar de forma importante la calidad, la latencia y el costo.
+  - id: e16-4
+    texto: Muchas aplicaciones exitosas se construyeron solo con el primer grupo. El segundo aparece cuando el primero ya mostró su techo.
+- id: e17
+  plantilla: tabla
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Dónde se está usando
+    columnas:
+    - Patrón
+    - Ejemplo
+    - Qué vigilar
+    filas:
+    - - Programación
+      - Completar y explicar código
+      - Errores que parecen correctos
+    - - Asistentes
+      - Soporte y guía de productos
+      - Respuestas inventadas
+    - - Resumen
+      - Condensar documentos y reuniones
+      - Omisiones importantes
+    - - Automatización
+      - Completar pasos de un proceso
+      - Acciones difíciles de deshacer
+  referencias:
+  - documento: aie
+    seccion: Coding
+    pagina_impresa: '72'
+    pagina_fisica: 72
+    concepto: most popular use case
+  - documento: aie
+    seccion: Conversational Bots
+    pagina_impresa: '82'
+    pagina_fisica: 82
+    concepto: customer support bots
+  - documento: aie
+    seccion: Data Organization
+    pagina_impresa: '84'
+    pagina_fisica: 84
+    concepto: information aggregation
+  segmentos:
+  - id: e17-1
+    texto: Con esas técnicas se han construido miles de aplicaciones. Muchas caen en unos pocos patrones que conviene reconocer, porque cada uno falla de una manera propia.
+  - id: e17-2
+    muestra:
+    - fila1
+    texto: La programación es uno de los usos más populares. El riesgo está en el código que parece correcto, pasa una revisión rápida, y falla en un caso extremo.
+  - id: e17-3
+    muestra:
+    - fila2
+    texto: Los asistentes conversacionales son muy comunes en las empresas, sobre todo en atención de clientes. Aquí el peligro es una respuesta inventada, dicha con mucha seguridad.
+  - id: e17-4
+    muestra:
+    - fila3
+    texto: La agregación de información resume documentos, correos y reuniones. El error más dañino no es lo que dice, sino lo que deja fuera.
+  - id: e17-5
+    muestra:
+    - fila4
+    texto: Y la automatización de procesos va un paso más allá, porque el sistema actúa. Si se equivoca, puede que no exista un botón para deshacer.
+  - id: e17-6
+    texto: Cuando evalúe una idea, ubíquela primero en uno de estos patrones. Le dirá qué medir, y también qué podría salir mal.
+- id: e18
+  plantilla: contraste
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  capitulo: ¿Conviene construirlo?
+  contenido:
+    titulo: Lunes de demostración
+    izquierda:
+      nombre: El entusiasmo
+      texto: Faro respondía casi todo
+    derecha:
+      nombre: La pregunta incómoda
+      texto: ¿Y para qué lo queremos?
+  segmentos:
+  - id: e18-1
+    texto: Volvamos a Lumbre. La demostración del lunes fue un éxito.
+  - id: e18-2
+    muestra:
+    - izquierda
+    texto: Faro respondía casi cualquier cosa, con buen tono y en segundos. La gerencia quería publicarlo esa misma semana.
+  - id: e18-3
+    muestra:
+    - derecha
+    texto: Entonces la encargada de soporte hizo una pregunta incómoda. ¿Qué problema estamos resolviendo, exactamente?
+    pausa_despues: 0.8
+  - id: e18-4
+    texto: Nadie tenía una respuesta precisa. Y esa ausencia iba a costarles varios meses.
+- id: e19
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: ¿Por qué construir una aplicación de IA?
+    pasos:
+    - nombre: Supervivencia
+      detalle: Un competidor con IA podría reemplazarlo
+    - nombre: Oportunidad
+      detalle: Mejorar ingresos o productividad
+    - nombre: Exploración
+      detalle: No quedar atrás, si puede costearlo
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '88'
+    pagina_fisica: 88
+    concepto: ordered from
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '89'
+    pagina_fisica: 89
+    concepto: buy options
+  segmentos:
+  - id: e19-1
+    texto: Antes de escribir código, conviene saber por qué se construye. Hay tres motivos habituales, ordenados del riesgo más alto al más bajo.
+  - id: e19-2
+    muestra:
+    - paso1
+    texto: El primero es la supervivencia. Si alguien con inteligencia artificial puede volver obsoleto su negocio, el proyecto es prioritario.
+  - id: e19-3
+    muestra:
+    - paso2
+    texto: 'El segundo es la oportunidad: vender más, atender mejor o trabajar más rápido. Es el motivo de la mayoría de las empresas.'
+  - id: e19-4
+    muestra:
+    - paso3
+    texto: El tercero es la exploración. Todavía no sabe dónde encaja, pero no quiere quedarse atrás. Es legítimo, siempre que el presupuesto lo permita.
+  - id: e19-5
+    texto: 'El motivo también orienta otra decisión: construir o comprar. Si está en juego la supervivencia, quizás no convenga depender de un tercero. Si busca productividad, comprar puede ahorrarle tiempo y dinero.'
+- id: e20
+  plantilla: tabla
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Qué papel cumple la IA en el producto
+    columnas:
+    - Pregunta
+    - Si es así…
+    - Exige…
+    filas:
+    - - ¿Es crítica?
+      - Sin IA, el producto no funciona
+      - Mucha más precisión
+    - - ¿Es reactiva?
+      - Responde a una petición
+      - Baja latencia
+    - - ¿Es proactiva?
+      - Aparece sin que la pidan
+      - Más calidad, o molesta
+    - - ¿Es dinámica?
+      - Se adapta con el uso
+      - Actualización continua
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '90'
+    pagina_fisica: 90
+    concepto: Critical or complementary
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '91'
+    pagina_fisica: 91
+    concepto: higher quality bar
+  segmentos:
+  - id: e20-1
+    texto: Con el motivo claro, defina qué papel cumplirá la inteligencia artificial. Estas preguntas cambian los requisitos.
+  - id: e20-2
+    muestra:
+    - fila1
+    texto: ¿Es crítica o complementaria? Si el producto no funciona sin ella, la tolerancia al error baja. Si es un complemento, las personas perdonan más.
+  - id: e20-3
+    muestra:
+    - fila2
+    texto: ¿Es reactiva? Entonces responde a algo que el usuario hizo, y normalmente tiene que ser rápida.
+  - id: e20-4
+    muestra:
+    - fila3
+    texto: ¿Es proactiva? Aparece sin que nadie la llame. Puede calcularse con anticipación, pero si su calidad es baja, se percibe como una intrusión.
+  - id: e20-5
+    muestra:
+    - fila4
+    texto: ¿Es dinámica o estática? Una función dinámica se adapta de manera continua con la retroalimentación. Una estática se actualiza cada cierto tiempo.
+  - id: e20-6
+    texto: Faro era reactivo y complementario. Si fallaba, el cliente todavía podía hablar con una persona. Eso les daba un margen que no habían notado.
+- id: e21
+  plantilla: flujo
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Gatear, caminar, correr
+    secuencia: true
+    pasos:
+    - nombre: Gatear
+      detalle: Una persona interviene siempre
+    - nombre: Caminar
+      detalle: La IA trata con empleados
+    - nombre: Correr
+      detalle: Más autonomía, incluso con clientes
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '92'
+    pagina_fisica: 92
+    concepto: human-in-the-loop
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '92'
+    pagina_fisica: 92
+    concepto: Crawl means human involvement
+  segmentos:
+  - id: e21-1
+    texto: Falta definir el papel de las personas. Una forma prudente de avanzar es aumentar la automatización por etapas.
+  - id: e21-2
+    muestra:
+    - paso1
+    texto: En la primera, la participación humana es obligatoria. El modelo sugiere, y una persona decide.
+  - id: e21-3
+    muestra:
+    - paso2
+    texto: En la segunda, el sistema interactúa directamente, pero solo con empleados de la empresa.
+  - id: e21-4
+    muestra:
+    - paso3
+    texto: En la tercera, aumenta la autonomía, y eso puede incluir conversar con usuarios externos.
+  - id: e21-5
+    texto: 'Lo interesante es cómo se decide el paso siguiente: con evidencia. Si los agentes de soporte aceptan casi todas las sugerencias sin cambiarlas, hay una buena razón para automatizar los casos simples.'
+- id: e22
+  plantilla: pregunta
+  naturaleza: interpretacion_pedagogica
+  estilo: reflexion
+  contenido:
+    pregunta: ¿En qué etapa debería estar hoy su próxima función con IA?
+    apoyo: ¿Y qué evidencia le permitiría avanzar?
+  segmentos:
+  - id: e22-1
+    texto: Piense en una idea que tenga en mente. ¿Debería gatear, caminar o correr? ¿Y qué dato concreto le permitiría pasar a la etapa siguiente?
+    pausa_despues: 2.5
+- id: e23
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: ¿Qué lo hace difícil de copiar?
+    pasos:
+    - nombre: Tecnología
+      detalle: Muy parecida entre competidores
+    - nombre: Datos
+      detalle: El uso genera una ventaja propia
+    - nombre: Distribución
+      detalle: Suele favorecer a las grandes
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '94'
+    pagina_fisica: 94
+    concepto: distribution
+  segmentos:
+  - id: e23-1
+    texto: Hay una pregunta más, y es estratégica. Si construir es fácil para usted, también lo es para los demás. ¿Qué protege a su producto?
+  - id: e23-2
+    muestra:
+    - paso1
+    texto: La tecnología base suele ser similar, porque muchos parten de los mismos modelos fundacionales.
+  - id: e23-3
+    muestra:
+    - paso2
+    texto: Los datos son otra historia. Si usted llega primero y aprende del uso real, puede mejorar de un modo que otros no pueden copiar.
+  - id: e23-4
+    muestra:
+    - paso3
+    texto: La distribución, es decir, la capacidad de llegar a los clientes, suele estar en manos de las empresas grandes.
+  - id: e23-5
+    texto: Por eso, un equipo pequeño gana cuando convierte cada conversación en aprendizaje. Volveremos sobre esta idea al final del curso.
+- id: e24
+  plantilla: contraste
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  capitulo: Metas e hitos
+  contenido:
+    titulo: La meta que faltaba
+    izquierda:
+      nombre: Meta original
+      texto: Que Faro responda bien
+    derecha:
+      nombre: Meta corregida
+      texto: Resolver el 40 % de las consultas simples
+  segmentos:
+  - id: e24-1
+    texto: En Lumbre, Valeria reunió al equipo y borró la pizarra.
+  - id: e24-2
+    muestra:
+    - izquierda
+    texto: La meta original decía que Faro debía responder bien. Era imposible saber si la habían cumplido.
+  - id: e24-3
+    muestra:
+    - derecha
+    texto: 'La nueva meta decía: resolver el 40 % de las consultas simples, sin aumentar los reclamos. Ahora había algo que medir.'
+- id: e25
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: El umbral de utilidad
+    pasos:
+    - nombre: Negocio
+      detalle: Qué parte del trabajo resuelve
+    - nombre: Calidad
+      detalle: Qué tan buenas son las respuestas
+    - nombre: Latencia
+      detalle: Cuánto espera la persona
+    - nombre: Costo
+      detalle: Cuánto vale cada petición
+  referencias:
+  - documento: aie
+    seccion: Setting Expectations
+    pagina_impresa: '95'
+    pagina_fisica: 95
+    concepto: how will you measure success
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '96'
+    pagina_fisica: 96
+    concepto: usefulness threshold
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '96'
+    pagina_fisica: 96
+    concepto: time to first token
+  segmentos:
+  - id: e25-1
+    texto: 'Definir el éxito es responder una pregunta: ¿qué tan bueno debe ser el sistema para que resulte útil? Ese es el umbral de utilidad.'
+  - id: e25-2
+    muestra:
+    - paso1
+    texto: Parta por el negocio. Qué porcentaje de mensajes se automatiza, cuántos más se atienden, y cuánto trabajo se ahorra.
+  - id: e25-3
+    muestra:
+    - paso2
+    texto: Siga con la calidad de las respuestas. Es la más difícil de medir, y le dedicaremos dos cápsulas completas.
+  - id: e25-4
+    muestra:
+    - paso3
+    texto: Luego, la latencia. Aquí conviene separar el tiempo hasta el primer token, del tiempo que toma cada token siguiente.
+  - id: e25-5
+    muestra:
+    - paso4
+    texto: Y por último, el costo de cada petición. Una función puede ser excelente y, aun así, no pagarse sola.
+  - id: e25-6
+    texto: Lo aceptable depende del contexto. Si hoy una persona demora una hora en contestar, una respuesta en diez segundos ya es una mejora enorme.
+- id: e26
+  plantilla: codigo
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: La meta, escrita como código
+    bloques:
+    - "umbral = {\n    \"resueltas_sin_humano\": 0.40,\n    \"respuestas_correctas\": 0.90,\n    \"primer_token_ms\": 1500,\n    \"costo_por_consulta\": 0.02,\n}"
+    - "\ndef listo_para_publicar(medido):\n    calidad = (\n        medido[\"resueltas\"] >= umbral[\"resueltas_sin_humano\"]\n        and medido[\"correctas\"] >= umbral[\"respuestas_correctas\"]\n    )\n    return calidad and medido[\"costo\"] <= umbral[\"costo_por_consulta\"]"
+    nota: Los valores son un ejemplo. Lo importante es acordarlos antes de medir.
+  segmentos:
+  - id: e26-1
+    texto: 'Una buena práctica es escribir el umbral en un lugar donde no se pueda ignorar: el repositorio.'
+  - id: e26-2
+    muestra:
+    - bloque1
+    texto: Aquí tenemos cuatro valores acordados con el negocio. Son inventados, pero cada uno tiene una unidad y un número.
+  - id: e26-3
+    muestra:
+    - bloque2
+    texto: Y una función que responde si estamos listos para publicar. No pregunta si la demostración gustó. Pregunta si los datos alcanzan.
+  - id: e26-4
+    texto: Cuando alguien proponga publicar porque se ve bien, usted ya tiene la conversación preparada.
+    muestra:
+    - nota
+- id: e27
+  plantilla: cifras
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  contenido:
+    titulo: Lo que mostró la primera medición
+    cifras:
+    - valor: 22 %
+      etiqueta: de consultas resueltas
+    - valor: 9 de 100
+      etiqueta: respuestas inventadas
+    - valor: 3 s
+      etiqueta: hasta el primer token
+  segmentos:
+  - id: e27-1
+    texto: El equipo tomó cien consultas reales, les quitó los datos personales, y midió.
+  - id: e27-2
+    muestra:
+    - cifra1
+    texto: Faro resolvía el 22 % sin ayuda. Era poco más de la mitad de lo que necesitaban.
+  - id: e27-3
+    muestra:
+    - cifra2
+    texto: Nueve de cada cien respuestas contenían información inventada, dicha con total seguridad.
+  - id: e27-4
+    muestra:
+    - cifra3
+    texto: Y tardaba tres segundos en empezar a responder. La demostración había escondido los tres problemas.
+- id: e28
+  plantilla: barras
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: La última milla
+    serie: Meses de trabajo
+    formato: '0'
+    mensaje: El primer tramo es rápido; el último, no
+    barras:
+    - nombre: Llegar al 80 %
+      valor: 1
+    - nombre: Superar el 95 %
+      valor: 4
+      destacar: true
+  referencias:
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: last mile
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: It took them one month
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '98'
+    pagina_fisica: 98
+    concepto: surpass 95%
+  segmentos:
+  - id: e28-1
+    texto: Esto no le pasa solo a una empresa ficticia. Construir una demostración puede tomar un fin de semana. Un producto puede tomar meses, o años.
+  - id: e28-2
+    muestra:
+    - grafico
+    texto: El libro cita el caso de una red profesional muy conocida. En un mes alcanzó el 80 % de la experiencia que buscaba. Superar el 95 % le tomó cuatro meses más.
+  - id: e28-3
+    muestra:
+    - mensaje
+    texto: El avance inicial engaña, porque las capacidades del modelo ya vienen incluidas. Lo que falta son los casos extraños, las alucinaciones y los detalles del producto. Es decir, casi todo el trabajo.
+  - id: e28-4
+    texto: Si va a comprometer una fecha, no proyecte la velocidad de la primera semana. Es el error de estimación más común en este oficio.
+- id: e29
+  plantilla: flujo
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Primero mida lo que ya existe
+    secuencia: true
+    pasos:
+    - nombre: Evaluar
+      detalle: Probar modelos disponibles
+    - nombre: Comparar
+      detalle: Distancia hasta la meta
+    - nombre: Decidir
+      detalle: Seguir, ajustar o abandonar
+  referencias:
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '96'
+    pagina_fisica: 96
+    concepto: Evaluate existing models
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: goals will change after evaluation
+  segmentos:
+  - id: e29-1
+    texto: Entonces, ¿por dónde se empieza a planificar? Por evaluar lo que ya está disponible.
+  - id: e29-2
+    muestra:
+    - paso1
+    texto: Mida los modelos existentes con sus propios casos. Mientras más capaces sean de fábrica, menos trabajo tendrá por delante.
+  - id: e29-3
+    muestra:
+    - paso2
+    texto: Compare el resultado con su meta. Si un modelo ya resuelve la mitad de lo que necesita, el esfuerzo es muy distinto a partir de cero.
+  - id: e29-4
+    muestra:
+    - paso3
+    texto: Y decida con honestidad. A veces, después de medir, la conclusión es que el costo de llegar al umbral supera el beneficio. Abandonar a tiempo también es una buena decisión de ingeniería.
+- id: e30
+  plantilla: tabla
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  capitulo: Mantener y trabajar en capas
+  contenido:
+    titulo: El suelo se mueve
+    columnas:
+    - Cambio
+    - Lo bueno
+    - Lo que exige
+    filas:
+    - - Mejores modelos
+      - Más capacidad
+      - Volver a evaluar
+    - - Precios que bajan
+      - Menor costo
+      - Revisar construir o comprar
+    - - API similares
+      - Cambiar es más fácil
+      - Ajustar prompts y datos
+    - - Regulación
+      - Reglas más claras
+      - Adaptarse, a veces de golpe
+  referencias:
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '98'
+    pagina_fisica: 98
+    concepto: Maintenance
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '99'
+    pagina_fisica: 99
+    concepto: cost-benefit analysis
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '100'
+    pagina_fisica: 100
+    concepto: versioning and evaluation
+  segmentos:
+  - id: e30-1
+    texto: 'Y cuando el producto por fin funciona, empieza otra etapa: el mantenimiento. En este campo tiene una dificultad adicional, porque la base sobre la que usted construye cambia muy rápido.'
+  - id: e30-2
+    muestra:
+    - fila1
+    texto: Aparecen modelos mejores. Es una buena noticia, pero obliga a evaluar otra vez.
+  - id: e30-3
+    muestra:
+    - fila2
+    texto: Los precios cambian. Algo que decidió construir internamente porque era más barato, puede dejar de serlo en pocos meses.
+  - id: e30-4
+    muestra:
+    - fila3
+    texto: Las interfaces de los proveedores se parecen cada vez más, y eso facilita cambiar de modelo. Pero cada uno tiene sus mañas. Habrá que ajustar los prompts y los flujos.
+  - id: e30-5
+    muestra:
+    - fila4
+    texto: Y está la regulación, sobre todo en datos personales y propiedad intelectual. Es el cambio más difícil de anticipar.
+- id: e31
+  plantilla: contraste
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Diseñe para reemplazar
+    izquierda:
+      nombre: Acoplado
+      texto: El proveedor aparece en todo el código
+    derecha:
+      nombre: Desacoplado
+      texto: Una sola interfaz propia
+  segmentos:
+  - id: e31-1
+    texto: ¿Qué puede hacer hoy para sufrir menos mañana? Diseñe pensando en reemplazar.
+  - id: e31-2
+    muestra:
+    - izquierda
+    texto: Si las llamadas al proveedor están repartidas por todo el código, cada cambio será una pequeña cirugía.
+  - id: e31-3
+    muestra:
+    - derecha
+    texto: Si existe una sola interfaz propia, cambiar de modelo es una tarea acotada. Y si además tiene pruebas de evaluación automáticas, sabrá en minutos si el reemplazo sirve.
+- id: e32
+  plantilla: codigo
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Una interfaz propia y pequeña
+    bloques:
+    - "class Modelo:\n    \"\"\"Contrato mínimo. El resto del sistema\n    no sabe qué proveedor hay detrás.\"\"\"\n    def generar(self, mensajes, **opciones):\n        raise NotImplementedError"
+    - "\nclass ModeloDePrueba(Modelo):\n    def generar(self, mensajes, **opciones):\n        return \"respuesta fija para las pruebas\""
+    - "\ndef responder(modelo, pregunta):\n    return modelo.generar([{\"rol\": \"usuario\", \"texto\": pregunta}])"
+    nota: Separar el proveedor desde el primer día cuesta poco y evita rehacer trabajo.
+  segmentos:
+  - id: e32-1
+    texto: El patrón es sencillo, y seguramente ya lo ha usado con bases de datos.
+  - id: e32-2
+    muestra:
+    - bloque1
+    texto: 'Definimos un contrato mínimo: recibir mensajes y generar una respuesta.'
+  - id: e32-3
+    muestra:
+    - bloque2
+    texto: Creamos una versión falsa para las pruebas. Es rápida, gratuita y siempre responde igual.
+  - id: e32-4
+    muestra:
+    - bloque3
+    texto: Y la aplicación solo conoce el contrato. Cambiar de proveedor significa escribir otra clase, no reescribir el producto.
+  - id: e32-5
+    texto: No hace falta una biblioteca enorme para lograr esto. Muchas veces, veinte líneas propias son más fáciles de entender y de mantener.
+    muestra:
+    - nota
+- id: e33
+  plantilla: lista
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Las tres capas de la pila
+    pasos:
+    - nombre: Aplicación
+      detalle: Prompts, contexto, evaluación e interfaz
+    - nombre: Modelo
+      detalle: Entrenamiento, ajuste, datos e inferencia
+    - nombre: Infraestructura
+      detalle: Servir modelos, cómputo y monitoreo
+  referencias:
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '103'
+    pagina_fisica: 103
+    concepto: three layers
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '104'
+    pagina_fisica: 104
+    concepto: Application development
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '104'
+    pagina_fisica: 104
+    concepto: Infrastructure
+  segmentos:
+  - id: e33-1
+    texto: Ahora ubiquemos todo esto en un mapa del oficio. Cualquier aplicación de inteligencia artificial se apoya en tres capas.
+  - id: e33-2
+    muestra:
+    - paso1
+    texto: Arriba, el desarrollo de la aplicación. Buenos prompts, el contexto necesario, una evaluación rigurosa y una buena interfaz.
+  - id: e33-3
+    muestra:
+    - paso2
+    texto: Al centro, el desarrollo del modelo. Aquí viven el entrenamiento, el ajuste fino, la ingeniería de datos y la optimización de la inferencia.
+  - id: e33-4
+    muestra:
+    - paso3
+    texto: 'Abajo, la infraestructura: servir los modelos, administrar datos y cómputo, y monitorear.'
+  - id: e33-5
+    texto: Lo habitual es partir por la capa superior, y bajar solo cuando hace falta. La mayoría de los equipos baja demasiado pronto.
+- id: e34
+  plantilla: tabla
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: Qué cambia frente al aprendizaje automático clásico
+    columnas:
+    - Tema
+    - Antes
+    - Con modelos fundacionales
+    filas:
+    - - Punto de partida
+      - Entrenar un modelo
+      - Adaptar uno existente
+    - - Tamaño
+      - Modelos moderados
+      - Más cómputo y latencia
+    - - Salidas
+      - Acotadas
+      - Abiertas y difíciles de evaluar
+  referencias:
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '108'
+    pagina_fisica: 108
+    concepto: model adaptation
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '109'
+    pagina_fisica: 109
+    concepto: bigger problem
+  segmentos:
+  - id: e34-1
+    texto: Si usted viene del aprendizaje automático clásico, buena parte de lo que sabe sigue vigente. Pero hay tres diferencias importantes.
+  - id: e34-2
+    muestra:
+    - fila1
+    texto: Ya no se parte entrenando un modelo propio. Se parte de uno que entrenó alguien más, y el trabajo se concentra en adaptarlo.
+  - id: e34-3
+    muestra:
+    - fila2
+    texto: Los modelos son más grandes. Consumen más recursos y demoran más, así que optimizar importa mucho.
+  - id: e34-4
+    muestra:
+    - fila3
+    texto: Y sus salidas son abiertas. Eso los hace flexibles, pero convierte la evaluación en un problema mucho mayor.
+  - id: e34-5
+    texto: 'Fíjese en el patrón: menos desarrollo de modelos, y más adaptación y evaluación. Ese es el centro del oficio, y de este curso.'
+- id: e35
+  plantilla: contraste
+  naturaleza: tecnico_fundamentado
+  estilo: explicacion
+  contenido:
+    titulo: ¿Hay que saber aprendizaje automático?
+    izquierda:
+      nombre: No es requisito
+      texto: Puede construir aplicaciones sin entrenar
+    derecha:
+      nombre: Sigue siendo valioso
+      texto: Amplía sus herramientas y ayuda a diagnosticar
+  referencias:
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '111'
+    pagina_fisica: 111
+    concepto: no longer a must-have
+  segmentos:
+  - id: e35-1
+    texto: 'Una duda frecuente entre desarrolladores: ¿necesito aprender aprendizaje automático para trabajar en esto?'
+  - id: e35-2
+    muestra:
+    - izquierda
+    texto: Para empezar, no. Hay aplicaciones muy exitosas creadas por personas que nunca han entrenado una red neuronal.
+  - id: e35-3
+    muestra:
+    - derecha
+    texto: Pero ese conocimiento sigue siendo útil. Le da más herramientas, y le ayuda a entender qué ocurre cuando el modelo no se comporta como espera.
+  - id: e35-4
+    texto: Por eso la próxima cápsula abre el capó. No para entrenar un modelo desde cero, sino para que sus decisiones tengan fundamento.
+- id: e36
+  plantilla: contraste
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  capitulo: Llévelo a la práctica
+  contenido:
+    titulo: El plan de Valeria
+    izquierda:
+      nombre: Semana 1
+      texto: Medir con cien consultas reales
+    derecha:
+      nombre: Mes 1
+      texto: Faro sugiere y una persona responde
+  segmentos:
+  - id: e36-1
+    texto: ¿Cómo terminó esta parte de la historia? Lumbre no publicó el asistente esa semana.
+  - id: e36-2
+    muestra:
+    - izquierda
+    texto: El equipo dedicó los primeros días a armar un conjunto de consultas reales, para medir siempre con la misma vara.
+  - id: e36-3
+    muestra:
+    - derecha
+    texto: Durante el primer mes, Faro solo sugirió respuestas a los agentes de soporte. Ellos decidían si las usaban, y cada corrección quedaba registrada.
+  - id: e36-4
+    texto: No fue tan vistoso como la demostración. Pero por primera vez sabían dónde estaban, y cuánto les faltaba.
+- id: e37
+  plantilla: codigo
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: ¿Cuánto cuesta una consulta?
+    bloques:
+    - 'tokens_entrada = 1800
+
+      tokens_salida = 250'
+    - '
+
+      # Precio por millón de tokens (inventado)
+
+      precio_entrada = 2.0
+
+      precio_salida = 8.0'
+    - "\ncosto = (tokens_entrada * precio_entrada\n         + tokens_salida * precio_salida) / 1e6\nprint(costo)            # 0.0056\nprint(costo * 60_000)   # 336.0 al mes"
+    nota: 'Los precios son inventados: reemplácelos por los de su proveedor.'
+  segmentos:
+  - id: e37-1
+    texto: 'Antes de cerrar, hagamos una cuenta que todo equipo debería hacer la primera semana: cuánto cuesta responder una consulta.'
+  - id: e37-2
+    muestra:
+    - bloque1
+    texto: Necesita dos cantidades. Los tokens que entran, que incluyen las instrucciones, el contexto y la pregunta. Y los tokens que salen, que son la respuesta.
+  - id: e37-3
+    muestra:
+    - bloque2
+    texto: También necesita dos precios, porque muchos proveedores cobran distinto la entrada y la salida. Aquí usamos valores inventados. Los reales cambian seguido, así que búsquelos el día que haga el cálculo.
+  - id: e37-4
+    muestra:
+    - bloque3
+    texto: Multiplique, sume, y divida por un millón. En este ejemplo, cada consulta cuesta poco más de medio centavo. Con sesenta mil consultas al mes, son 336 dólares.
+  - id: e37-5
+    texto: Fíjese en algo curioso. La salida es una fracción pequeña de los tokens, y aun así explica más de un tercio del costo, porque cada uno es más caro. Por eso conviene medir las dos por separado.
+  - id: e37-6
+    texto: Con esta función en su repositorio, cada cambio de prompt tiene un precio visible. Agregar un ejemplo a las instrucciones ya no parece gratis, y a veces igual vale la pena.
+    muestra:
+    - nota
+- id: e38
+  plantilla: tabla
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Cómo armar una buena muestra
+    columnas:
+    - Tipo de caso
+    - Cuántos de cien
+    - Para qué sirve
+    filas:
+    - - Frecuentes
+      - '60'
+      - Medir lo que ocurre todos los días
+    - - Difíciles
+      - '20'
+      - Descubrir los límites
+    - - Fuera de tema
+      - '10'
+      - Comprobar que sabe negarse
+    - - Delicados
+      - '10'
+      - Evitar daños reales
+  segmentos:
+  - id: e38-1
+    texto: La otra tarea de la primera semana es reunir casos para medir. Y no da lo mismo cuáles elija. Esta es una mezcla razonable para comenzar, no una regla fija.
+  - id: e38-2
+    muestra:
+    - fila1
+    texto: Seis de cada diez deberían ser casos frecuentes. Si falla en lo cotidiano, nada más importa.
+  - id: e38-3
+    muestra:
+    - fila2
+    texto: 'Dos de cada diez, casos difíciles: preguntas ambiguas, mal escritas, o que combinan dos problemas a la vez.'
+  - id: e38-4
+    muestra:
+    - fila3
+    texto: Agregue algunos fuera de tema. Un buen asistente también reconoce lo que no le corresponde responder.
+  - id: e38-5
+    muestra:
+    - fila4
+    texto: Y reserve un espacio para los delicados, donde un error le costaría dinero o confianza a una persona.
+  - id: e38-6
+    texto: Anote junto a cada caso qué respuesta consideraría aceptable. Escribir ese criterio es incómodo, porque obliga al equipo a ponerse de acuerdo. Pero es justamente ahí donde aparecen las diferencias que, de otro modo, se descubrirían en producción.
+- id: e39
+  plantilla: contraste
+  naturaleza: caso_ficticio
+  estilo: storytelling
+  contenido:
+    titulo: El desacuerdo que valió la pena
+    izquierda:
+      nombre: Soporte decía
+      texto: Una respuesta correcta basta
+    derecha:
+      nombre: Legal decía
+      texto: Falta citar la política
+  segmentos:
+  - id: e39-1
+    texto: En Lumbre, ese ejercicio provocó una discusión inesperada.
+  - id: e39-2
+    muestra:
+    - izquierda
+    texto: Para el equipo de soporte, bastaba con que la respuesta fuera correcta.
+  - id: e39-3
+    muestra:
+    - derecha
+    texto: Para el área legal, una respuesta sobre reembolsos sin la política a la vista era un riesgo.
+  - id: e39-4
+    texto: 'Tardaron una tarde en acordar el criterio. Fue la tarde mejor invertida del proyecto, porque cambió el diseño: desde entonces, Faro tendría que mostrar sus fuentes.'
+- id: e40
+  plantilla: lista
+  naturaleza: interpretacion_pedagogica
+  estilo: explicacion
+  contenido:
+    titulo: Su lista para esta semana
+    pasos:
+    - nombre: Motivo
+      detalle: Una frase sobre por qué construirlo
+    - nombre: Papel
+      detalle: Crítico o complementario, reactivo o proactivo
+    - nombre: Umbral
+      detalle: Cuatro números acordados
+    - nombre: Muestra
+      detalle: Cincuenta a cien casos reales
+    - nombre: Etapa
+      detalle: Gatear, caminar o correr
+  segmentos:
+  - id: e40-1
+    texto: Es su turno. Tome una idea que le interese, y complete cinco puntos antes de escribir la primera línea de código.
+  - id: e40-2
+    muestra:
+    - paso1
+    texto: Escriba el motivo en una sola frase. Si no le sale, todavía no hay proyecto.
+  - id: e40-3
+    muestra:
+    - paso2
+    texto: Defina el papel que cumplirá la inteligencia artificial dentro del producto.
+  - id: e40-4
+    muestra:
+    - paso3
+    texto: 'Acuerde un umbral con cuatro números: negocio, calidad, latencia y costo.'
+  - id: e40-5
+    muestra:
+    - paso4
+    texto: Reúna entre cincuenta y cien casos reales, y proteja los datos personales.
+  - id: e40-6
+    muestra:
+    - paso5
+    texto: Y elija la etapa inicial. En caso de duda, empiece gateando.
+- id: e41
+  plantilla: cierre
+  naturaleza: interpretacion_pedagogica
+  estilo: cierre
+  contenido:
+    titulo: Lo que se lleva de esta cápsula
+    ideas:
+    - 'Un modelo predice: no consulta ni garantiza'
+    - Adaptar viene antes que entrenar
+    - Una demostración no es un producto
+    - Mida antes de prometer
+  referencias:
+  - documento: aie
+    seccion: Summary
+    pagina_impresa: '126'
+    pagina_fisica: 126
+    concepto: whether you should build it
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: last mile
+  segmentos:
+  - id: e41-1
+    texto: Cerremos con cuatro ideas.
+  - id: e41-2
+    muestra:
+    - idea1
+    texto: Un modelo de lenguaje predice el siguiente token. No consulta una verdad, y no garantiza que lo que dice sea correcto.
+  - id: e41-3
+    muestra:
+    - idea2
+    texto: Hoy el trabajo comienza adaptando un modelo que ya existe, y no entrenando uno nuevo.
+  - id: e41-4
+    muestra:
+    - idea3
+    texto: Una demostración se construye en días. Un producto se gana en la última milla.
+  - id: e41-5
+    muestra:
+    - idea4
+    texto: Y antes de prometer una fecha, mida. Su umbral de utilidad es su mejor argumento.
+    pausa_despues: 1.0
+  - id: e41-6
+    texto: En la próxima cápsula veremos qué ocurre dentro del modelo entre su pregunta y la respuesta. Nos vemos ahí.
+    pausa_despues: 1.5

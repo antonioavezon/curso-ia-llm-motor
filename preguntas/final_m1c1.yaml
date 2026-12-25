@@ -1,0 +1,192 @@
+- id: m1c1-f1
+  capsula: m1c1
+  escena: e08
+  enunciado: ¿Por qué un modelo sin ajuste posterior podría contestar una pregunta con otra pregunta?
+  alternativas:
+  - id: a
+    texto: Porque completa el texto de la forma más probable
+    correcta: true
+  - id: b
+    texto: Porque no entiende signos de interrogación
+    correcta: false
+  - id: c
+    texto: Porque tiene bloqueadas las respuestas
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '43'
+    pagina_fisica: 43
+    concepto: completion machine
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '44'
+    pagina_fisica: 44
+    concepto: not guaranteed to be correct
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '45'
+    pagina_fisica: 45
+    concepto: completion isn’t the same
+  explicacion: Completar no es conversar. Sin entrenamiento adicional, el modelo continúa el texto según patrones aprendidos.
+- id: m1c1-f2
+  capsula: m1c1
+  escena: e12
+  enunciado: Entrena un modelo muy grande con pocos datos. ¿Qué resultado es más probable?
+  alternativas:
+  - id: a
+    texto: Mejor calidad garantizada, sin importar los datos
+    correcta: false
+  - id: b
+    texto: Desperdicio de cómputo frente a uno más pequeño
+    correcta: true
+  - id: c
+    texto: Menor latencia
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '49'
+    pagina_fisica: 49
+    concepto: parameters
+  explicacion: Más parámetros aumentan la capacidad, pero hacen falta datos suficientes para aprovecharla.
+- id: m1c1-f3
+  capsula: m1c1
+  escena: e16
+  enunciado: ¿Qué distingue al ajuste fino de las técnicas basadas en prompts?
+  alternativas:
+  - id: a
+    texto: Siempre es más barato y rápido de aplicar
+    correcta: false
+  - id: b
+    texto: No necesita datos
+    correcta: false
+  - id: c
+    texto: Modifica los pesos del modelo
+    correcta: true
+  referencias:
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '109'
+    pagina_fisica: 109
+    concepto: without updating the model weights
+  - documento: aie
+    seccion: AI Engineering Versus ML Engineering
+    pagina_impresa: '110'
+    pagina_fisica: 110
+    concepto: without changing model weights
+  explicacion: Los prompts y el contexto adaptan el comportamiento sin tocar los pesos.
+- id: m1c1-f4
+  capsula: m1c1
+  escena: e19
+  enunciado: Su negocio podría quedar obsoleto por competidores con IA. ¿Qué implica para construir o comprar?
+  alternativas:
+  - id: a
+    texto: Podría convenir desarrollarlo internamente
+    correcta: true
+  - id: b
+    texto: Siempre conviene comprar la solución más conocida
+    correcta: false
+  - id: c
+    texto: Conviene esperar a que baje el precio
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '88'
+    pagina_fisica: 88
+    concepto: ordered from
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '89'
+    pagina_fisica: 89
+    concepto: buy options
+  explicacion: Si está en juego la continuidad, depender de un tercero puede ser un riesgo estratégico.
+- id: m1c1-f5
+  capsula: m1c1
+  escena: e21
+  enunciado: Los agentes de soporte aceptan casi todas las sugerencias sin editarlas. ¿Qué paso es coherente?
+  alternativas:
+  - id: a
+    texto: Eliminar toda medición, porque ya es confiable
+    correcta: false
+  - id: b
+    texto: Automatizar los casos simples
+    correcta: true
+  - id: c
+    texto: Volver a la etapa inicial
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '92'
+    pagina_fisica: 92
+    concepto: human-in-the-loop
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '92'
+    pagina_fisica: 92
+    concepto: Crawl means human involvement
+  explicacion: La aceptación alta es evidencia para aumentar la autonomía de forma gradual.
+- id: m1c1-f6
+  capsula: m1c1
+  escena: e25
+  enunciado: ¿Cuál de estos es un umbral de utilidad bien definido?
+  alternativas:
+  - id: a
+    texto: Que las respuestas se vean profesionales y tengan un tono siempre amable
+    correcta: false
+  - id: b
+    texto: Usar el modelo más nuevo
+    correcta: false
+  - id: c
+    texto: Resolver el 40 % de las consultas simples sin más reclamos
+    correcta: true
+  referencias:
+  - documento: aie
+    seccion: Setting Expectations
+    pagina_impresa: '95'
+    pagina_fisica: 95
+    concepto: how will you measure success
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '96'
+    pagina_fisica: 96
+    concepto: usefulness threshold
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '96'
+    pagina_fisica: 96
+    concepto: time to first token
+  explicacion: Un umbral necesita un número y una condición que se puedan comprobar.
+- id: m1c1-f7
+  capsula: m1c1
+  escena: e30
+  enunciado: Un proveedor baja sus precios a la mitad. ¿Qué corresponde hacer?
+  alternativas:
+  - id: a
+    texto: Revisar otra vez el análisis de construir o comprar
+    correcta: true
+  - id: b
+    texto: Ignorarlo, porque la decisión ya se tomó
+    correcta: false
+  - id: c
+    texto: Migrar de inmediato sin pruebas
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '98'
+    pagina_fisica: 98
+    concepto: Maintenance
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '99'
+    pagina_fisica: 99
+    concepto: cost-benefit analysis
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '100'
+    pagina_fisica: 100
+    concepto: versioning and evaluation
+  explicacion: La mejor opción de hoy puede dejar de serlo. Se reevalúa con costos y con pruebas.

@@ -1,0 +1,12 @@
+[Unit]
+Description=Curso de IA y LLM, plataforma (red local, puerto 8795)
+
+[Service]
+ExecStart=%h/projects/curso-ia-llm/plataforma.sh
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,4 @@
+# Identidad gráfica. Cambiarla no toca el contenido de los guiones.
+titulo: Montserrat
+texto: Open Sans
+colores: {fondo: F6F4EF, tinta: 16233B, suave: 5B6678, acento: D9622B, apoyo: 1F6F78, claro: FFFFFF, linea: D5D0C4, oscuro: 101A2C, comentario: 8FA0B8, cadena: F2B38A, reservada: 7FD0D8}

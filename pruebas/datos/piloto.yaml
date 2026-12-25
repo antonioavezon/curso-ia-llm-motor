@@ -1,0 +1,80 @@
+# Cápsula experimental con un caso FICTICIO. Solo valida la arquitectura; no es contenido del curso.
+esquema: "1.0"
+id: piloto
+modulo: laboratorio
+titulo: "El proyecto que nadie detuvo"
+idioma: es-419
+voz: curso  # la elegida en el dashboard → Configuración
+escenas:
+  - id: apertura
+    plantilla: portada
+    naturaleza: caso_ficticio
+    estilo: introduccion
+    zoom: 1.04
+    contenido: {titulo: "El proyecto que\nnadie detuvo", subtitulo: "Un caso ficticio sobre decisiones a tiempo"}
+    segmentos:
+      - {id: ap-1, texto: "Lunes, ocho de la mañana. Todos los informes dicen lo mismo: el proyecto va bien.", pausa_despues: 0.7}
+      - {id: ap-2, texto: "Tres meses después, la empresa descubre que nunca fue así.", muestra: [subtitulo]}
+  - id: situacion
+    plantilla: cifras
+    naturaleza: caso_ficticio
+    estilo: storytelling
+    contenido:
+      titulo: "Lo que el directorio no vio"
+      cifras:
+        - {valor: "35 %", etiqueta: "de sobrecosto acumulado"}
+        - {valor: "4 meses", etiqueta: "de atraso en la entrega"}
+        - {valor: "0", etiqueta: "alertas en el comité"}
+    segmentos:
+      - {id: si-1, texto: "Andina Logística, una empresa ficticia, invirtió USD 2,4 millones en modernizar su operación."}
+      - {id: si-2, texto: "El costo subió un 35 %.", muestra: [cifra1], pausa_despues: 0.35}
+      - {id: si-3, texto: "La entrega se atrasó 4 meses.", muestra: [cifra2], pausa_despues: 0.35}
+      - {id: si-4, texto: "Y en el comité nadie levantó la mano.", muestra: [cifra3]}
+  - id: causas
+    plantilla: barras
+    naturaleza: caso_ficticio
+    estilo: explicacion
+    contenido:
+      titulo: "El problema no era técnico"
+      serie: "Días perdidos"
+      barras:
+        - {nombre: "Decisiones pendientes", valor: 62, destacar: true}
+        - {nombre: "Cambios sin evaluar", valor: 31}
+        - {nombre: "Fallas técnicas", valor: 12}
+      mensaje: "Seis de cada diez días se perdieron esperando una decisión"
+    segmentos:
+      - {id: ca-1, texto: "Al revisar los días perdidos, apareció un patrón.", muestra: [grafico]}
+      - {id: ca-2, texto: "La tecnología explicaba muy poco. La mayor parte del atraso era tiempo de espera: decisiones que nadie tomaba.", muestra: [mensaje]}
+  - id: pregunta
+    plantilla: pregunta
+    naturaleza: interpretacion_pedagogica
+    estilo: reflexion
+    contenido: {pregunta: "¿Quién decide en su proyecto cuando nadie quiere decidir?", apoyo: "Piense en un nombre, no en un cargo."}
+    segmentos:
+      - {id: pr-1, texto: "Ahora piense en su propia organización. ¿Quién decide, cuando nadie quiere decidir?", pausa_despues: 1.4}
+      - {id: pr-2, texto: "Busque un nombre, no un cargo.", muestra: [apoyo], pausa_despues: 1.5}
+  - id: respuesta
+    plantilla: flujo
+    naturaleza: interpretacion_pedagogica
+    estilo: explicacion
+    contenido:
+      titulo: "Tres acuerdos antes de comenzar"
+      pasos:
+        - {nombre: "Quién", detalle: "Una persona responsable por cada decisión"}
+        - {nombre: "Cuándo", detalle: "Un plazo máximo para responder"}
+        - {nombre: "Hasta dónde", detalle: "Un límite para escalar al comité"}
+    segmentos:
+      - {id: re-1, texto: "La gobernanza empieza en el kick-off meeting, con tres acuerdos entre los stakeholders."}
+      - {id: re-2, texto: "Quién toma cada decisión.", muestra: [paso1], pausa_despues: 0.35}
+      - {id: re-3, texto: "En qué plazo debe tomarla.", muestra: [paso2], pausa_despues: 0.35}
+      - {id: re-4, texto: "Y a partir de qué límite se escala.", muestra: [paso3]}
+  - id: cierre
+    plantilla: cierre
+    naturaleza: interpretacion_pedagogica
+    estilo: cierre
+    contenido:
+      titulo: "Lo que queda"
+      ideas: ["Un proyecto rara vez fracasa de golpe", "Fracasa de a poco, en cada decisión que se posterga"]
+    segmentos:
+      - {id: ci-1, toma: 1, texto: "Un proyecto rara vez fracasa de golpe.", muestra: [idea1]}
+      - {id: ci-2, texto: "Fracasa de a poco, en cada decisión que se posterga.", muestra: [idea2], pausa_despues: 1.5}

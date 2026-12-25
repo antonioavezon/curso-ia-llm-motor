@@ -1,0 +1,8 @@
+# Perfiles de narración. Cada motor usa solo lo que admite; velocidad siempre próxima a 1
+# para que la voz no parezca cambiar entre segmentos.
+introduccion:      {velocidad: 0.96, pausa: 0.8, exageracion: 0.55, instruccion: "Tono de intriga contenida, ritmo pausado."}
+storytelling:      {velocidad: 1.00, pausa: 0.75, exageracion: 0.55, instruccion: "Tono cercano de quien relata un caso real."}
+explicacion:       {velocidad: 1.00, pausa: 0.75, exageracion: 0.45, instruccion: "Tono claro, didáctico y seguro."}
+reflexion:         {velocidad: 0.94, pausa: 1.0, exageracion: 0.50, instruccion: "Tono reflexivo, con pausas."}
+retroalimentacion: {velocidad: 0.98, pausa: 0.75, exageracion: 0.45, instruccion: "Tono constructivo y respetuoso."}
+cierre:            {velocidad: 0.96, pausa: 0.9, exageracion: 0.55, instruccion: "Tono firme y concluyente."}

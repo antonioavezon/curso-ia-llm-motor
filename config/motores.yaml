@@ -1,0 +1,42 @@
+piper:
+  nombre: Piper 1.9.2
+  python: entornos/piper/bin/python
+  trabajador: src/llmav/tts/trabajador_piper.py
+  gpu: false
+  licencia: "Motor GPL-3.0 (proceso aparte); datos según la voz"
+  comercial: "según la voz"
+  voces:
+    es_MX-claude-high: {licencia: "Apache-2.0 declarada; origen de la voz sin documentar"}
+    es_MX-ald-medium: {licencia: Unlicense}
+    es_AR-daniela-high: {licencia: "CC BY-SA 4.0; derivada de lessac, revisar antes de uso comercial"}
+    es_ES-davefx-medium: {licencia: CC0}
+  parametros: {velocidad: [0.8, 1.2, 1.0]}
+kokoro:
+  nombre: Kokoro-82M v1.0
+  python: entornos/qwen/bin/python
+  trabajador: src/llmav/tts/trabajador_kokoro.py
+  gpu: true
+  licencia: Apache-2.0
+  comercial: "sí"
+  voces: {ef_dora: {}, em_alex: {}, em_santa: {}}
+  parametros: {velocidad: [0.8, 1.2, 1.0]}
+chatterbox:
+  nombre: Chatterbox Multilingual V3 es-MX/LatAm
+  python: entornos/chatterbox/bin/python
+  trabajador: src/llmav/tts/trabajador_chatterbox.py
+  gpu: true
+  puede_improvisar: true   # se transcribe cada segmento y se repite si no coincide
+  licencia: MIT (el audio lleva una marca de agua inaudible)
+  comercial: "sí"
+  voces: {}                # voces sintéticas de modelos/voces_sinteticas, más la incluida
+  parametros: {exageracion: [0.25, 1.0, 0.5], cfg: [0.0, 1.0, 0.5], temperatura: [0.3, 1.0, 0.7]}
+qwen:
+  nombre: Qwen3-TTS 1.7B VoiceDesign
+  python: entornos/qwen/bin/python
+  trabajador: src/llmav/tts/trabajador_qwen.py
+  gpu: true
+  puede_improvisar: true
+  licencia: Apache-2.0
+  comercial: "sí"
+  voces: {ejecutiva_latam: {}, ejecutivo_latam: {}}
+  parametros: {temperatura: [0.3, 1.0, 0.7]}

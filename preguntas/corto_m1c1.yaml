@@ -1,0 +1,166 @@
+- id: m1c1-q1
+  capsula: m1c1
+  escena: e05
+  enunciado: Un proveedor cobra por token. ¿Qué debe considerar al estimar el costo de un mismo texto?
+  alternativas:
+  - id: a
+    texto: Que el número de tokens depende del modelo y del idioma
+    correcta: true
+  - id: b
+    texto: Que un token equivale siempre a una palabra
+    correcta: false
+  - id: c
+    texto: Que solo se cuentan los tokens de la respuesta
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '40'
+    pagina_fisica: 40
+    concepto: tokenization
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '40'
+    pagina_fisica: 40
+    concepto: vocabulary size
+  explicacion: La división en tokens la decide cada modelo. Conviene medirla con el tokenizador real y no suponer una equivalencia fija.
+- id: m1c1-q2
+  capsula: m1c1
+  escena: e07
+  enunciado: Necesita clasificar textos mirando lo que está antes y después de cada palabra. ¿Qué tipo de modelo se diseñó para eso?
+  alternativas:
+  - id: a
+    texto: Autorregresivo
+    correcta: false
+  - id: b
+    texto: Enmascarado
+    correcta: true
+  - id: c
+    texto: Generativo multimodal
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '41'
+    pagina_fisica: 41
+    concepto: Masked language model
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '42'
+    pagina_fisica: 42
+    concepto: Autoregressive language model
+  explicacion: El modelo enmascarado usa el contexto de ambos lados; el autorregresivo solo mira lo anterior.
+- id: m1c1-q3
+  capsula: m1c1
+  escena: e10
+  enunciado: ¿Qué permitió entrenar modelos de lenguaje con enormes cantidades de texto?
+  alternativas:
+  - id: a
+    texto: Que miles de personas etiquetaron cada frase
+    correcta: false
+  - id: b
+    texto: Que los modelos dejaron de necesitar datos
+    correcta: false
+  - id: c
+    texto: Que la etiqueta sale del propio texto
+    correcta: true
+  referencias:
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '45'
+    pagina_fisica: 45
+    concepto: self-
+  - documento: aie
+    seccion: From Language Models to Large Language Models
+    pagina_impresa: '47'
+    pagina_fisica: 47
+    concepto: infer labels from the input
+  explicacion: En la autosupervisión, el token siguiente es la respuesta correcta. Así desaparece el cuello de botella del etiquetado.
+- id: m1c1-q4
+  capsula: m1c1
+  escena: e20
+  enunciado: Una función sugiere textos sin que el usuario la llame. ¿Qué exigencia aumenta?
+  alternativas:
+  - id: a
+    texto: La calidad, porque un error se percibe como intrusión
+    correcta: true
+  - id: b
+    texto: La velocidad de respuesta en milisegundos
+    correcta: false
+  - id: c
+    texto: El tamaño del modelo
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '90'
+    pagina_fisica: 90
+    concepto: Critical or complementary
+  - documento: aie
+    seccion: Use Case Evaluation
+    pagina_impresa: '91'
+    pagina_fisica: 91
+    concepto: higher quality bar
+  explicacion: Lo proactivo puede calcularse antes, pero como nadie lo pidió, la tolerancia a la mala calidad es menor.
+- id: m1c1-q5
+  capsula: m1c1
+  escena: e28
+  enunciado: Su equipo logró el 80 % de la calidad en un mes y promete el 95 % en una semana más. ¿Qué le diría?
+  alternativas:
+  - id: a
+    texto: Que es una estimación razonable
+    correcta: false
+  - id: b
+    texto: Que el último tramo suele tomar mucho más tiempo
+    correcta: true
+  - id: c
+    texto: Que basta con usar un modelo más grande
+    correcta: false
+  referencias:
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: last mile
+  - documento: aie
+    seccion: Milestone Planning
+    pagina_impresa: '97'
+    pagina_fisica: 97
+    concepto: It took them one month
+  - documento: aie
+    seccion: Maintenance
+    pagina_impresa: '98'
+    pagina_fisica: 98
+    concepto: surpass 95%
+  explicacion: 'Es el problema de la última milla: el progreso inicial no predice el esfuerzo restante.'
+- id: m1c1-q6
+  capsula: m1c1
+  escena: e33
+  enunciado: ¿Por dónde conviene empezar en la pila de una aplicación de IA?
+  alternativas:
+  - id: a
+    texto: Por la infraestructura de GPU
+    correcta: false
+  - id: b
+    texto: Por entrenar un modelo propio
+    correcta: false
+  - id: c
+    texto: Por la capa de aplicación, y bajar si hace falta
+    correcta: true
+  referencias:
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '103'
+    pagina_fisica: 103
+    concepto: three layers
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '104'
+    pagina_fisica: 104
+    concepto: Application development
+  - documento: aie
+    seccion: Three Layers of the AI Stack
+    pagina_impresa: '104'
+    pagina_fisica: 104
+    concepto: Infrastructure
+  explicacion: Con modelos disponibles, se parte por prompts, contexto y evaluación. Las capas inferiores se abordan cuando son necesarias.

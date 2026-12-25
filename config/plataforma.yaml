@@ -1,0 +1,18 @@
+# Plataforma del curso (Fase 3). Para cambiar algo en este equipo, use config/plataforma.local.yaml.
+nombre: Ingeniería de IA y LLM
+lema: Desarrollado para tu mejora continua
+puerto: 8795
+url_base: ""               # vacío: se detecta la IP de la red local. Se usa en los enlaces de los correos
+aprobacion: 70             # porcentaje
+visto_minimo: 0            # porcentaje del video que debe reproducirse para abrir el test. 0: basta con llegar al final
+intentos_final: 0          # intentos permitidos del test final. 0: sin límite
+preguntas_por_capsula: 3
+preguntas_finales_por_modulo: 10
+dias_enlace_activacion: 7
+minutos_enlace_recuperacion: 60
+horas_sesion: 12
+correo:                    # sin servidor, el enlace lo entrega quien administra el curso
+  servidor: ""
+  puerto: 587
+  usuario: ""
+  remitente: ""            # la contraseña va en la variable LLM_CORREO_CLAVE o en datos/correo.clave

@@ -1,0 +1,17 @@
+# Voces que se pueden elegir para el curso (dashboard → Configuración).
+# Un guion con `voz: curso` usa la elegida; con `voz: ejecutivo` usa siempre esa.
+predeterminada: ejecutiva
+ofrecidas: [ejecutiva, ejecutivo]   # las que podrá elegir el participante
+voces:
+  ejecutiva:
+    nombre: Ejecutiva
+    descripcion: Voz femenina latinoamericana, sintética
+    voz: {motor: chatterbox, voz: ejecutiva_latam, parametros: {}, semilla: 7}
+  ejecutivo:
+    nombre: Ejecutivo
+    descripcion: Voz masculina latinoamericana, sintética
+    voz: {motor: chatterbox, voz: ejecutivo_latam, parametros: {}, semilla: 7}
+  incluida:
+    nombre: Original de Chatterbox
+    descripcion: Voz de ejemplo que trae el modelo
+    voz: {motor: chatterbox, voz: incluida, parametros: {}, semilla: 7}

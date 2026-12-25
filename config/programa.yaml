@@ -1,0 +1,27 @@
+# Doce cápsulas de 30 minutos. refs: [libro, página del PDF, expresión breve que está en esa página].
+caso: "Lumbre, empresa ficticia de software. Valeria y su equipo construyen «Faro», un asistente que responde consultas de clientes. El caso avanza cápsula a cápsula."
+modulos:
+  - id: m1
+    titulo: Fundamentos de los modelos
+    capsulas:
+      - {id: m1c1, titulo: "Del modelo de lenguaje a la aplicación", objetivo: "Decidir si un problema se resuelve con un modelo fundacional y planificar su primera versión"}
+      - {id: m1c2, titulo: "Cómo funciona un LLM por dentro", objetivo: "Explicar tokens, atención, entrenamiento y ajuste posterior, y sus efectos en una aplicación"}
+      - {id: m1c3, titulo: "Muestreo, estructura y alucinaciones", objetivo: "Configurar la generación, obtener salidas estructuradas y reducir alucinaciones"}
+  - id: m2
+    titulo: Evaluar e instruir
+    capsulas:
+      - {id: m2c1, titulo: "Medir lo que no tiene una sola respuesta", objetivo: "Elegir métricas exactas, de similitud y jueces de IA según la tarea"}
+      - {id: m2c2, titulo: "Elegir el modelo y evaluar el sistema", objetivo: "Seleccionar un modelo y diseñar un pipeline de evaluación propio"}
+      - {id: m2c3, titulo: "Prompts que resisten producción", objetivo: "Diseñar, versionar y proteger prompts frente a ataques"}
+  - id: m3
+    titulo: Conocimiento y acción
+    capsulas:
+      - {id: m3c1, titulo: "RAG desde cero", objetivo: "Construir un sistema de recuperación aumentada con fragmentos, embeddings y búsqueda"}
+      - {id: m3c2, titulo: "RAG avanzado y cómo medirlo", objetivo: "Mejorar la recuperación y evaluar cada componente por separado"}
+      - {id: m3c3, titulo: "Agentes, herramientas y memoria", objetivo: "Diseñar un agente con herramientas, planificación, memoria y límites"}
+  - id: m4
+    titulo: Adaptar y operar
+    capsulas:
+      - {id: m4c1, titulo: "Ajuste fino con criterio", objetivo: "Decidir cuándo ajustar un modelo y aplicar LoRA con memoria limitada"}
+      - {id: m4c2, titulo: "Datos e inferencia eficiente", objetivo: "Preparar datos de calidad y reducir latencia y costo de inferencia"}
+      - {id: m4c3, titulo: "Arquitectura en producción", objetivo: "Integrar contexto, protecciones, enrutamiento, caché, observabilidad y feedback"}

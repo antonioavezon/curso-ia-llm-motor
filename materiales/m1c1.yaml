@@ -1,0 +1,76 @@
+idea: Un modelo predice el siguiente token. Convertir esa capacidad en un producto útil es un trabajo de adaptación, medición y mantenimiento.
+contexto:
+- 'Los modelos de lenguaje actuales son de uso general: el mismo modelo puede resumir, traducir o clasificar sin entrenamiento adicional. Eso invierte el orden habitual del desarrollo. Antes se partía reuniendo datos para entrenar; hoy se parte probando un modelo existente y midiendo cuánto falta para que resulte útil.'
+- Esa facilidad inicial tiene una trampa. Una demostración convincente puede tomar un fin de semana, pero los casos extraños, las respuestas inventadas y los detalles de la experiencia concentran la mayor parte del esfuerzo. Quien planifica con la velocidad de la primera semana casi siempre se equivoca.
+conceptos:
+- nombre: Token
+  texto: 'Unidad de trabajo del modelo: una palabra, una parte de ella o un carácter.'
+- nombre: Autosupervisión
+  texto: 'El propio texto entrega la etiqueta: el token que sigue.'
+- nombre: Modelo fundacional
+  texto: Modelo general, de texto o multimodal, sobre el que se construye.
+- nombre: Adaptación
+  texto: Prompts, recuperación de contexto o ajuste fino.
+- nombre: Umbral de utilidad
+  texto: Qué tan bueno debe ser para que valga la pena.
+- nombre: Última milla
+  texto: El tramo lento entre una demostración y un producto.
+secciones:
+- titulo: De la probabilidad a la respuesta
+  parrafos:
+  - Un modelo autorregresivo calcula, en cada paso, una distribución de probabilidad sobre todo su vocabulario. Elige un token, lo agrega al texto y repite. No consulta una base de conocimientos ni verifica lo que afirma, y por eso puede equivocarse con total fluidez.
+  - 'Esta mecánica explica tres comportamientos que verá a diario: la misma pregunta puede producir respuestas distintas, un pequeño cambio en la instrucción puede alterar el resultado, y una frase muy segura puede ser falsa.'
+  codigo: 'frase = ["El", "pedido", "llegó", "tarde"]
+
+    ejemplos = [(frase[:i], frase[i]) for i in range(1, len(frase))]
+
+    # [(["El"], "pedido"), (["El", "pedido"], "llegó"), ...]'
+- titulo: Tres formas de adaptar, en orden de esfuerzo
+  parrafos:
+  - 'Las instrucciones claras y los ejemplos son el primer recurso: cuestan poco y permiten comparar varios modelos en una tarde. Cuando al modelo le falta información, se agrega recuperación de contexto. El ajuste fino queda para cuando las anteriores ya mostraron su límite, porque requiere datos, cómputo y mantenimiento propio.'
+  - 'Las tres se combinan. Lo que cambia es la pregunta que responde cada una: cómo pedirlo, qué información entregar y qué comportamiento enseñar.'
+- titulo: Un plan que resiste cambios
+  parrafos:
+  - 'Los modelos, los precios y las reglas cambian con rapidez. Dos decisiones tempranas reducen el impacto: aislar al proveedor detrás de una interfaz propia y conservar un conjunto de casos para evaluar. Con ambas, reemplazar un modelo es una tarea acotada y comprobable.'
+  codigo: "class Modelo:\n    def generar(self, mensajes, **opciones):\n        raise NotImplementedError\n\ndef responder(modelo, pregunta):\n    return modelo.generar([{\"rol\": \"usuario\", \"texto\": pregunta}])"
+tabla:
+  titulo: Preguntas que cambian los requisitos
+  columnas:
+  - Pregunta
+  - Si la respuesta es sí
+  - Consecuencia de diseño
+  filas:
+  - - ¿El producto falla sin la IA?
+    - Es crítica
+    - Más precisión y un plan de respaldo
+  - - ¿Aparece sin que la pidan?
+    - Es proactiva
+    - Más calidad y opción de silenciarla
+  - - ¿Trata con clientes externos?
+    - Mayor exposición
+    - Avanzar por etapas, con supervisión
+  - - ¿Se adapta a cada persona?
+    - Es dinámica
+    - Datos, privacidad y actualización continua
+pasos:
+- nombre: Escriba el motivo
+  texto: Una frase que explique por qué construirlo.
+- nombre: Fije el umbral
+  texto: Negocio, calidad, latencia y costo, con números.
+- nombre: Reúna casos reales
+  texto: Entre cincuenta y cien, sin datos personales.
+- nombre: Mida modelos existentes
+  texto: Antes de estimar el trabajo.
+- nombre: Elija la etapa
+  texto: Sugerir, asistir a empleados o atender clientes.
+- nombre: Aísle al proveedor
+  texto: Una interfaz propia y pruebas automáticas.
+errores:
+- Comprometer fechas a partir de una demostración.
+- Medir la satisfacción interna en lugar de casos reales.
+- Ajustar un modelo antes de mejorar las instrucciones.
+- Repartir llamadas al proveedor por todo el código.
+reflexion:
+- ¿Qué número le permitiría decir que su función con IA está lista?
+- Si su proveedor desapareciera mañana, ¿cuánto demoraría en reemplazarlo?
+- ¿Qué aprende hoy su producto de cada conversación?
